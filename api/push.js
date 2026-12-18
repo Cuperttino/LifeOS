@@ -2,7 +2,7 @@
 // GET    → clave pública VAPID
 // POST   { id, subscription, schedule:[{at,title,body,tag}] } → guarda/actualiza
 // DELETE { id } → elimina el dispositivo
-import { redis, body, key, SET } from "./_lib.js";
+import { redis, body, key, SET, vapid } from "./_lib.js";
 
 const MAX = 400;
 
@@ -10,7 +10,8 @@ export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   try {
     if (req.method === "GET") {
-      return res.status(200).json({ publicKey: process.env.VAPID_PUBLIC_KEY || null });
+      const k = await vapid(redis());
+      return res.status(200).json({ publicKey: k.publicKey });
     }
     const b = await body(req);
     const id = String(b.id || "");

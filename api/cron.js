@@ -1,11 +1,12 @@
 // LifeOS · envía los avisos que ya tocan. Lo llama un cron cada pocos minutos.
+// Es seguro llamarlo de más: cada aviso se envía una sola vez.
 import { redis, push, key, SET } from "./_lib.js";
 
 export default async function handler(req, res) {
   const secret = process.env.CRON_SECRET;
   if (secret && req.headers.authorization !== `Bearer ${secret}`) return res.status(401).json({ error: "No autorizado" });
   try {
-    const db = redis(), wp = push(), now = Date.now();
+    const db = redis(), wp = await push(db), now = Date.now();
     const ids = (await db.smembers(SET)) || [];
     let sent = 0, removed = 0;
     for (const id of ids) {

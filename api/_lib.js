@@ -12,10 +12,22 @@ export function redis() {
   return new Redis({ url, token });
 }
 
-export function push() {
-  const pub = process.env.VAPID_PUBLIC_KEY, priv = process.env.VAPID_PRIVATE_KEY;
-  if (!pub || !priv) throw new Error("Faltan las claves VAPID");
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:lifeos@example.com", pub, priv);
+// Claves VAPID: de las variables de entorno o, si no existen, se generan una vez y se guardan en Redis
+export async function vapid(db) {
+  if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY)
+    return { publicKey: process.env.VAPID_PUBLIC_KEY, privateKey: process.env.VAPID_PRIVATE_KEY };
+  let k = await db.get("lifeos:vapid");
+  if (!k || !k.publicKey) {
+    const gen = webpush.generateVAPIDKeys();
+    const ok = await db.set("lifeos:vapid", gen, { nx: true });
+    k = ok ? gen : await db.get("lifeos:vapid");
+  }
+  return k;
+}
+
+export async function push(db) {
+  const k = await vapid(db);
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:lifeos@cuperttino.dev", k.publicKey, k.privateKey);
   return webpush;
 }
 

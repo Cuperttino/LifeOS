@@ -10,6 +10,6 @@ El control de tu vida en un solo sitio: hábitos, tareas, diario, objetivos, fec
 
 - `api/push.js` guarda la suscripción y el calendario de avisos de cada dispositivo (Upstash Redis).
 - `api/cron.js` envía los avisos que tocan. Lo llama un cron cada pocos minutos.
-- Variables de entorno: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `CRON_SECRET` y las de Upstash (`KV_REST_API_URL`, `KV_REST_API_TOKEN`).
+- Solo necesita la base de datos Upstash Redis conectada al proyecto (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Las claves VAPID se generan solas la primera vez y se guardan en Redis.
 
 By Cuperttino
