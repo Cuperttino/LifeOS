@@ -1,0 +1,13 @@
+# LifeOS · llama cada 15 minutos al servidor para enviar los avisos que tocan
+name: Notificaciones LifeOS
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Enviar avisos pendientes
+        run: curl -fsS --max-time 60 "https://lifeos-alpha-lyart.vercel.app/api/cron"
