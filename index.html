@@ -21,7 +21,7 @@
   --label:#000;--label2:rgba(60,60,67,.6);--label3:rgba(60,60,67,.3);--sep:rgba(60,60,67,.18);
   --accent:#007aff;--red:#ff3b30;--orange:#ff9500;--yellow:#ffcc00;--green:#34c759;--mint:#00c7be;
   --teal:#30b0c7;--blue:#007aff;--indigo:#5856d6;--purple:#af52de;--pink:#ff2d55;--gray:#8e8e93;
-  --bar:rgba(246,246,248,.8);--side:rgba(236,236,241,.85);
+  --bar:rgba(246,246,248,.8);--bar-solid:#f6f6f8;--side:rgba(236,236,241,.85);
   --sheet-bg:#f2f2f7;--sheet-card:#fff;
   --r1:#fa114f;--r2:#7ad61b;--r3:#16c3e8;
   --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
@@ -34,13 +34,14 @@
   --label:#fff;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.55);
   --accent:#0a84ff;--red:#ff453a;--orange:#ff9f0a;--yellow:#ffd60a;--green:#30d158;--mint:#63e6e2;
   --teal:#40c8e0;--blue:#0a84ff;--indigo:#5e5ce6;--purple:#bf5af2;--pink:#ff375f;
-  --bar:rgba(18,18,20,.78);--side:rgba(28,28,30,.85);
+  --bar:rgba(18,18,20,.78);--bar-solid:#121214;--side:rgba(28,28,30,.85);
   --sheet-bg:#1c1c1e;--sheet-card:#2c2c2e;
   --r1:#fa114f;--r2:#a6ff00;--r3:#00e5ff;
   --shadow:none;color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--label);font-family:var(--font);
+html{background:var(--bar-solid)}
+html,body{margin:0;height:100%;color:var(--label);font-family:var(--font);
   -webkit-font-smoothing:antialiased;font-size:17px;letter-spacing:-.41px;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
 input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
@@ -270,6 +271,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);
   padding:6px 4px calc(4px + env(safe-area-inset-bottom));background:var(--bar);border-top:.5px solid var(--sep);
   backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.tabbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:var(--bar-solid)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:var(--gray);padding:2px 0;
   letter-spacing:.1px;transition:color .2s}
 .tab svg{transition:transform .3s var(--spring)}
@@ -277,14 +279,17 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tab.active{color:var(--accent)}
 
 /* ---------- Sheets ---------- */
-.sheet-bd{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0);transition:background .4s}
+.sheet-bd{position:fixed;inset:0 0 -200px 0;padding-bottom:200px;z-index:100;background:rgba(0,0,0,0);transition:background .4s}
 .sheet-bd.open{background:rgba(0,0,0,.38)}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94dvh;background:var(--sheet-bg);border-radius:14px 14px 0 0;
+.sheet{position:absolute;left:0;right:0;bottom:200px;max-height:94dvh;background:var(--sheet-bg);border-radius:14px 14px 0 0;
   display:flex;flex-direction:column;transform:translateY(100%);transition:transform .5s var(--ease);
   padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -10px 40px rgba(0,0,0,.15)}
 .sheet-bd.open .sheet{transform:none}
+.sheet::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:var(--sheet-bg)}
 .sheet.drag{transition:none}
 @media (min-width:700px){
+  .sheet-bd{inset:0;padding-bottom:0}
+  .sheet::after{display:none}
   .sheet{left:50%;top:50%;bottom:auto;width:540px;max-height:86vh;border-radius:16px;transform:translate(-50%,-46%) scale(.95);opacity:0;
     transition:transform .45s var(--ease),opacity .3s;box-shadow:0 30px 80px rgba(0,0,0,.3)}
   .sheet-bd.open .sheet{transform:translate(-50%,-50%);opacity:1}
@@ -327,7 +332,7 @@ select.in-r{-webkit-appearance:none;appearance:none;text-align-last:right;cursor
 .stats3 span{font-size:12px;color:var(--label2)}
 
 /* action sheet */
-.act-bd{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0);transition:background .3s;display:flex;align-items:flex-end;justify-content:center;
+.act-bd{position:fixed;inset:0 0 -200px 0;padding-bottom:calc(210px + env(safe-area-inset-bottom))!important;z-index:200;background:rgba(0,0,0,0);transition:background .3s;display:flex;align-items:flex-end;justify-content:center;
   padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
 .act-bd.open{background:rgba(0,0,0,.4)}
 .act{width:100%;max-width:440px;transform:translateY(120%);transition:transform .45s var(--ease)}
@@ -353,7 +358,7 @@ select.in-r{-webkit-appearance:none;appearance:none;text-align-last:right;cursor
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body>
+<body style="background:var(--bg)">
 <div class="app">
   <aside class="sidebar" id="sidebar"></aside>
   <main id="main"></main>
@@ -1405,6 +1410,14 @@ function applyTheme() {
   $("#themeColor").content = dark ? "#000000" : "#f2f2f7";
 }
 mq.addEventListener?.("change", applyTheme);
+
+// ---------- arreglo iOS (app en pantalla de inicio) ----------
+// iOS a veces deja la pantalla "encogida" tras cerrar el teclado: recolocamos la vista
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if (standalone) {
+  document.documentElement.classList.add("standalone");
+  document.addEventListener("focusout", () => setTimeout(() => { window.scrollTo(0, 0); document.body.scrollTop = 0; }, 60));
+}
 
 // ---------- arranque ----------
 applyTheme(); buildChrome();
