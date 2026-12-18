@@ -143,6 +143,46 @@ svg.i{display:block;flex:none}
 .chk.just{animation:pop .45s var(--spring)}
 .chk:active{transform:scale(.85)}
 .chk.sq-chk{border-radius:8px}
+.mini-card{display:flex;align-items:center;gap:12px;margin-top:12px;cursor:pointer;padding:12px 14px}
+.mini-card .s{font-size:13px;color:var(--label2);margin-top:1px}
+.focus-card{text-align:center}
+.focus-ring{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:6px auto 0}
+.focus-ring svg{width:100%;height:100%}
+.focus-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.focus-time{font-size:52px;font-weight:700;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+.focus-ph{font-size:14px;color:var(--label2);font-weight:600}
+.gin{width:100%;border:0;outline:0;background:var(--fill);border-radius:10px;padding:10px 12px;font-size:16px;margin-bottom:6px}
+.gsteps{display:flex;flex-direction:column;gap:2px;margin-top:12px;border-top:.5px solid var(--sep);padding-top:8px}
+.gstep{display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;padding:5px 0}
+.gstep.on{color:var(--label2);text-decoration:line-through}
+.echips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.echip{font-size:14px;font-weight:500;padding:7px 11px;border-radius:99px;background:var(--fill);transition:background .2s,color .2s,transform .2s var(--spring)}
+.echip.on{background:var(--accent);color:#fff}
+.echip:active{transform:scale(.94)}
+.eamount{flex:1.1;min-width:0;border:0;outline:0;background:var(--fill);border-radius:12px;padding:12px;font-size:22px;font-weight:700}
+.enote{flex:1.4;min-width:0;border:0;outline:0;background:var(--fill);border-radius:12px;padding:12px;font-size:16px}
+.slotbtns{display:flex;gap:4px;flex:none}
+.slotbtn{width:32px;height:32px;border-radius:10px;background:var(--fill);font-size:16px;opacity:.55;transition:transform .2s var(--spring),opacity .2s,background .2s}
+.slotbtn.on{opacity:1;background:color-mix(in srgb,var(--blue) 22%,transparent)}
+.slotbtn:active{transform:scale(.85)}
+.slot-h.now{color:var(--accent);font-weight:600}
+.drop.over{outline:2px dashed var(--accent);outline-offset:2px}
+.dragging{opacity:.4}
+.rstep.cur{background:color-mix(in srgb,var(--green) 9%,transparent)}
+.steps{display:flex;flex-direction:column;gap:6px}
+.steprow{display:flex;gap:6px;align-items:center}
+.steprow input{flex:1;min-width:0;border:0;outline:0;background:var(--fill);border-radius:9px;padding:8px 10px;font-size:16px}
+.steprow .stepmin{flex:none;width:64px;text-align:center}
+.stepdel{width:30px;height:30px;border-radius:50%;background:var(--fill);color:var(--red);font-size:18px;flex:none}
+.qwrap{display:flex;align-items:center;gap:6px;flex:none}
+.qminus{width:26px;height:26px;border-radius:50%;background:var(--fill);color:var(--label2);font-size:17px;line-height:1;display:grid;place-items:center}
+.qty{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;position:relative;
+  background:conic-gradient(var(--c) var(--p),var(--fill2) 0);transition:transform .2s var(--spring)}
+.qty::before{content:"";position:absolute;inset:3.5px;border-radius:50%;background:var(--card)}
+.sheet .qty::before{background:var(--sheet-card)}
+.qty span{position:relative;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--label)}
+.qty.on{background:var(--c)}.qty.on::before{display:none}.qty.on span{color:#fff}
+.qty:active{transform:scale(.86)}.qty.just{animation:pop .45s var(--spring)}
 
 /* empty */
 .empty{text-align:center;padding:28px 20px;color:var(--label2);font-size:15px}
@@ -410,6 +450,11 @@ const ICONS = {
   chart: '<path d="M5 20v-8M10.5 20V5M16 20v-5M21 20H3"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  routine: '<path d="M4 7h10M4 12h7M4 17h10"/><path d="M15.5 12.5l2 2 3.5-4"/>',
+  timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2.5M9.5 2.5h5M18.5 6.5l1.5-1.5"/>',
+  euro: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.6a4.3 4.3 0 1 0 0 6.8M7 10.6h6M7 13.4h6"/>',
+  cart: '<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.4 1.4 0 0 0 0 2l1 1a1.4 1.4 0 0 0 2 0l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   check: '<path d="M6 12.5l4 4L18 8"/>',
   chevR: '<path d="M9.5 6l6 6-6 6"/>',
@@ -436,8 +481,8 @@ const WD = ["D", "L", "M", "X", "J", "V", "S"];
 
 // ---------- datos ----------
 const KEY = "lifeos:data", NKEY = "lifeos:notified";
-const COLLS = ["habits", "tasks", "goals", "deadlines", "subs", "people", "media"];
-const DEFAULT = () => ({ v: 1, habits: [], tasks: [], goals: [], deadlines: [], subs: [], people: [], journal: {}, media: [], tomb: {}, aiReview: null,
+const COLLS = ["habits", "tasks", "goals", "deadlines", "subs", "people", "media", "routines", "expenses", "maint", "focusLog", "lists"];
+const DEFAULT = () => ({ v: 1, habits: [], tasks: [], goals: [], deadlines: [], subs: [], people: [], journal: {}, media: [], routines: [], expenses: [], maint: [], focusLog: [], lists: [], tomb: {}, aiReview: null, aiMonth: null,
   settings: { name: "Santi", theme: "auto", notif: false, notifTime: "09:00", u: 0 } });
 
 function seed(d) {
@@ -476,20 +521,23 @@ function mergeData(a, b) {
   for (const [k, v] of Object.entries(b.journal || {})) if (!out.journal[k] || (v.u || 0) > (out.journal[k].u || 0)) out.journal[k] = v;
   const sa = a.settings || {}, sb = b.settings || {};
   out.settings = { ...DEFAULT().settings, ...((sb.u || 0) > (sa.u || 0) ? sb : sa) };
-  const ra = a.aiReview, rb = b.aiReview;
-  out.aiReview = (rb && (!ra || (rb.u || 0) > (ra.u || 0))) ? rb : ra || null;
+  for (const key of ["aiReview", "aiMonth"]) { const ra = a[key], rb = b[key]; out[key] = (rb && (!ra || (rb.u || 0) > (ra.u || 0))) ? rb : ra || null; }
   return out;
 }
 
 // ---------- lógica ----------
+// Hábito hecho: sí/no, o con cantidad (meta diaria > 1)
+const hTarget = h => Math.max(1, Math.round(+h.target || 1));
+const hVal = (h, k) => +(h.log && h.log[k]) || 0;
+const hDone = (h, k) => hTarget(h) > 1 ? hVal(h, k) >= hTarget(h) : !!(h.log && h.log[k]);
 const isSched = (h, d) => !h.days || !h.days.length || h.days.includes(d.getDay());
 const habitsOn = d => S.habits.filter(h => isSched(h, d) && startOfDay(new Date(h.c || 0)) <= d);
 function streak(h) {
   let d = today(), s = 0; const born = startOfDay(new Date(h.c || 0));
-  if (!h.log?.[ymd(d)]) d = addDays(d, -1);
+  if (!hDone(h, ymd(d))) d = addDays(d, -1);
   for (let i = 0; i < 1000 && d >= born; i++) {
     if (!isSched(h, d)) { d = addDays(d, -1); continue; }
-    if (h.log?.[ymd(d)]) { s++; d = addDays(d, -1); } else break;
+    if (hDone(h, ymd(d))) { s++; d = addDays(d, -1); } else break;
   }
   return s;
 }
@@ -497,13 +545,13 @@ function bestStreak(h) {
   let d = startOfDay(new Date(h.c || 0)), best = 0, cur = 0; const t = today();
   for (let i = 0; i < 2000 && d <= t; i++, d = addDays(d, 1)) {
     if (!isSched(h, d)) continue;
-    if (h.log?.[ymd(d)]) { cur++; best = Math.max(best, cur); } else if (ymd(d) !== ymd(t)) cur = 0;
+    if (hDone(h, ymd(d))) { cur++; best = Math.max(best, cur); } else if (ymd(d) !== ymd(t)) cur = 0;
   }
   return best;
 }
 function habitRate(h, n) {
   let s = 0, k = 0; const born = startOfDay(new Date(h.c || 0));
-  for (let i = 0; i < n; i++) { const d = addDays(today(), -i); if (d < born) break; if (isSched(h, d)) { s++; if (h.log?.[ymd(d)]) k++; } }
+  for (let i = 0; i < n; i++) { const d = addDays(today(), -i); if (d < born) break; if (isSched(h, d)) { s++; if (hDone(h, ymd(d))) k++; } }
   return s ? k / s : null;
 }
 const taskSort = (a, b) => (a.due || "9999") < (b.due || "9999") ? -1 : (a.due || "9999") > (b.due || "9999") ? 1 : (a.c || 0) - (b.c || 0);
@@ -525,6 +573,7 @@ function nextRenewal(s) { let d = parseYmd(s.start || ymd()); const t = today();
 const monthly = s => { const p = +s.price || 0; return s.cycle === "anual" ? p / 12 : s.cycle === "trimestral" ? p / 3 : s.cycle === "semanal" ? p * 52 / 12 : p; };
 const CYC = { mensual: "/mes", anual: "/año", trimestral: "/trim.", semanal: "/sem." };
 
+const gProg = g => (g.steps && g.steps.length) ? Math.round(g.steps.filter(x => x.done).length / g.steps.length * 100) : (g.progress || 0);
 function upcoming(limit = 60) {
   const t = today(), out = [];
   for (const d of S.deadlines) {
@@ -532,8 +581,9 @@ function upcoming(limit = 60) {
     if (days <= Math.max(r, 7)) out.push({ days, e: (DCATS[d.cat] || DCATS.otro)[0], t: d.title, s: shortDate(parseYmd(d.date)), coll: "deadlines", id: d.id, c: "teal" });
   }
   for (const p of S.people) { if (!p.birthday) continue; const n = nextBirthday(p); if (n.days <= 30) out.push({ days: n.days, e: "🎂", t: `Cumple de ${p.name}`, s: `${shortDate(n.date)}${n.age > 0 && n.age < 120 ? ` · ${n.age} años` : ""}`, coll: "people", id: p.id }); }
+  for (const m of S.maint) { const n = nextMaint(m); if (n.days <= 7) out.push({ days: n.days, e: (MCATS[m.cat] || MCATS.otro)[0], t: m.title, s: `Mantenimiento · ${shortDate(n.date)}`, coll: "maint", id: m.id }); }
   for (const s of S.subs) { const n = nextRenewal(s); if (n.days <= 7) out.push({ days: n.days, e: "💳", t: s.name, s: `Se renueva · ${money(+s.price)}`, coll: "subs", id: s.id }); }
-  for (const g of S.goals) { if (g.deadline && (g.progress || 0) < 100) { const days = daysBetween(t, parseYmd(g.deadline)); if (days <= 14) out.push({ days, e: "🎯", t: g.title, s: `Objetivo · ${g.progress || 0}%`, coll: "goals", id: g.id }); } }
+  for (const g of S.goals) { if (g.deadline && gProg(g) < 100) { const days = daysBetween(t, parseYmd(g.deadline)); if (days <= 14) out.push({ days, e: "🎯", t: g.title, s: `Objetivo · ${gProg(g)}%`, coll: "goals", id: g.id }); } }
   return out.filter(x => x.days <= limit).sort((a, b) => a.days - b.days);
 }
 function dayBadge(days) {
@@ -544,7 +594,7 @@ function dayBadge(days) {
 
 function todayScores() {
   const t = today(), k = ymd(t);
-  const hs = habitsOn(t), hd = hs.filter(h => h.log?.[k]).length;
+  const hs = habitsOn(t), hd = hs.filter(h => hDone(h, k)).length;
   const pend = S.tasks.filter(x => !x.done && x.due && x.due <= k).length;
   const doneT = S.tasks.filter(x => x.done && x.doneAt && ymd(new Date(x.doneAt)) === k).length;
   const j = S.journal[k] || {};
@@ -561,14 +611,14 @@ function todayScores() {
 function weekStats() {
   const t = today(), days = [...Array(7)].map((_, i) => addDays(t, -i)), keys = days.map(ymd);
   let sch = 0, dn = 0;
-  const per = S.habits.map(h => { let s = 0, d = 0; for (const x of days) { if (isSched(h, x) && x >= startOfDay(new Date(h.c || 0))) { s++; if (h.log?.[ymd(x)]) d++; } } sch += s; dn += d; return { h, r: s ? d / s : null, d, s }; }).filter(x => x.r != null);
+  const per = S.habits.map(h => { let s = 0, d = 0; for (const x of days) { if (isSched(h, x) && x >= startOfDay(new Date(h.c || 0))) { s++; if (hDone(h, ymd(x))) d++; } } sch += s; dn += d; return { h, r: s ? d / s : null, d, s }; }).filter(x => x.r != null);
   const weekAgo = +addDays(t, -6);
   const tasksDone = S.tasks.filter(x => x.done && (x.doneAt || 0) >= weekAgo).length;
   const overdue = S.tasks.filter(x => !x.done && x.due && x.due < ymd(t)).length;
   const moods = keys.map(k => S.journal[k]?.mood).filter(Boolean);
   const sleeps = keys.map(k => S.journal[k]?.sleep).filter(v => v > 0);
   const energies = keys.map(k => S.journal[k]?.energy).filter(Boolean);
-  const goalsAvg = S.goals.length ? avg(S.goals.map(g => (g.progress || 0) / 100)) : null;
+  const goalsAvg = S.goals.length ? avg(S.goals.map(g => gProg(g) / 100)) : null;
   const expired = S.deadlines.filter(d => daysBetween(t, parseYmd(d.date)) < 0).length;
   const soon = S.deadlines.filter(d => { const x = daysBetween(t, parseYmd(d.date)); return x >= 0 && x <= 30; }).length;
   const orden = S.deadlines.length ? Math.max(0, 1 - expired * .34 - soon * .08) : null;
@@ -619,12 +669,18 @@ const VIEWS = {
   habitos: { t: "Hábitos", i: "habit", c: "var(--pink)", r: vHabitos, add: "habits" },
   tareas: { t: "Tareas", i: "list", c: "var(--blue)", r: vTareas, add: "tasks" },
   diario: { t: "Diario", i: "book", c: "var(--purple)", r: vDiario },
+  rutinas: { t: "Rutinas", i: "routine", c: "var(--yellow)", r: vRutinas, add: "routines", more: 1 },
+  concentracion: { t: "Concentración", i: "timer", c: "var(--indigo)", r: vFocus, more: 1 },
+  gastos: { t: "Gastos", i: "euro", c: "var(--mint)", r: vGastos, add: "expenses", more: 1 },
+  compra: { t: "Lista de la compra", i: "cart", c: "var(--green)", r: vCompra, more: 1 },
+  mantenimiento: { t: "Mantenimiento", i: "wrench", c: "#a2845e", r: vMant, add: "maint", more: 1 },
+  asistente: { t: "Asistente IA", i: "spark", c: "var(--purple)", r: vAsistente, more: 1 },
   objetivos: { t: "Objetivos", i: "target", c: "var(--red)", r: vObjetivos, add: "goals", more: 1 },
   fechas: { t: "Fechas y papeles", i: "doc", c: "var(--teal)", r: vFechas, add: "deadlines", more: 1 },
-  suscripciones: { t: "Suscripciones", i: "card", c: "var(--green)", r: vSubs, add: "subs", more: 1 },
+  suscripciones: { t: "Suscripciones", i: "card", c: "var(--blue)", r: vSubs, add: "subs", more: 1 },
   cumples: { t: "Cumpleaños", i: "gift", c: "var(--pink)", r: vCumples, add: "people", more: 1 },
-  ocio: { t: "Ocio", i: "film", c: "var(--indigo)", r: vOcio, add: "media", more: 1 },
-  revision: { t: "Revisión semanal", i: "chart", c: "var(--orange)", r: vRevision, more: 1 },
+  ocio: { t: "Ocio", i: "film", c: "var(--pink)", r: vOcio, add: "media", more: 1 },
+  revision: { t: "Revisión", i: "chart", c: "var(--orange)", r: vRevision, more: 1 },
   ajustes: { t: "Ajustes", i: "gear", c: "var(--gray)", r: vAjustes, more: 1 },
   mas: { t: "Más", i: "grid", c: "var(--gray)", r: vMas },
 };
@@ -634,18 +690,27 @@ function empty(e, txt, coll, btn) {
 }
 const chk = (on, act, id, color, extra = "") => `<button class="chk ${on ? "on" : ""} ${justId === id && on ? "just" : ""}" style="${color ? `--c:${color}` : ""}" data-act="${act}" data-id="${id}" ${extra} aria-label="Completar">${icon("check", 16, 3)}</button>`;
 
+function qtyBtn(h, k, col) {
+  const t = hTarget(h), v = hVal(h, k), p = Math.min(1, v / t), on = v >= t;
+  return `<div class="qwrap">${v > 0 ? `<button class="qminus" data-act="habitMinus" data-id="${h.id}" aria-label="Restar">−</button>` : ""}
+    <button class="qty ${on ? "on" : ""} ${justId === h.id ? "just" : ""}" style="--c:${col};--p:${p * 100}%" data-act="toggleHabit" data-id="${h.id}" aria-label="Sumar">
+    <span>${on ? icon("check", 15, 3) : v}</span></button></div>`;
+}
+const habitCtl = (h, k, col) => hTarget(h) > 1 ? qtyBtn(h, k, col) : chk(hDone(h, k), "toggleHabit", h.id, col);
+const qtyTxt = (h, k) => hTarget(h) > 1 ? `${hVal(h, k)}/${hTarget(h)} ${esc(h.unit || "")}`.trim() : "";
 function habitRow(h, k) {
-  const on = !!h.log?.[k], st = streak(h), col = COLORS[h.color] || COLORS.blue;
+  const on = !!hDone(h, k), st = streak(h), col = COLORS[h.color] || COLORS.blue, q = qtyTxt(h, k);
   return `<div class="row tap" data-act="habit" data-id="${h.id}">
     <div class="bubble" style="--c:${col}">${esc(h.icon || "✨")}</div>
     <div class="grow"><div class="t">${esc(h.name)}</div>
-      <div class="s">${st ? `<span class="flame">🔥 ${st} ${st === 1 ? "día" : "días"}</span>` : "Empieza tu racha"}${h.reminder ? ` · ⏰ ${h.reminder}` : ""}</div></div>
-    ${chk(on, "toggleHabit", h.id, col)}
+      <div class="s">${q ? `<b style="color:${col}">${q}</b> · ` : ""}${st ? `<span class="flame">🔥 ${st} ${st === 1 ? "día" : "días"}</span>` : "Empieza tu racha"}${h.reminder ? ` · ⏰ ${h.reminder}` : ""}</div></div>
+    ${habitCtl(h, k, col)}
   </div>`;
 }
 function taskRow(x) {
   const k = ymd(), late = x.due && x.due < k && !x.done;
-  const sub = [x.due ? (late ? `<span style="color:var(--red)">${relDays(daysBetween(today(), parseYmd(x.due)))}</span>` : relDays(daysBetween(today(), parseYmd(x.due)))) : "", x.area && x.area !== "Personal" ? esc(x.area) : ""].filter(Boolean).join(" · ");
+  const fm = focusMin("tasks", x.id);
+  const sub = [x.slot && x.slotDay === k && !x.done ? SLOTS[x.slot][0] + " " + SLOTS[x.slot][1] : "", fm ? `⏱ ${fmtMin(fm)}` : "", x.due ? (late ? `<span style="color:var(--red)">${relDays(daysBetween(today(), parseYmd(x.due)))}</span>` : relDays(daysBetween(today(), parseYmd(x.due)))) : "", x.area && x.area !== "Personal" ? esc(x.area) : ""].filter(Boolean).join(" · ");
   return `<div class="row tap" data-act="edit" data-coll="tasks" data-id="${x.id}">
     ${chk(x.done, "toggleTask", x.id, "var(--blue)")}
     <div class="grow"><div class="t" style="${x.done ? "color:var(--label2);text-decoration:line-through" : ""}">${esc(x.title)}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>
@@ -661,6 +726,16 @@ function moodPicker(k) {
   return `<div class="moods ${j.mood ? "any" : ""}">${[1, 2, 3, 4, 5].map(m => `<button class="mood ${j.mood === m ? "on" : ""}" style="--c:${MOODS[m].c}" data-act="mood" data-m="${m}" data-k="${k}" title="${MOODS[m].l}">${MOODS[m].e}</button>`).join("")}</div>`;
 }
 
+function hoyExtras() {
+  let out = "";
+  const f = getF();
+  if (f.phase !== "idle") out += `<div class="card tap mini-card" data-act="go" data-v="concentracion"><div class="sq" style="background:${f.phase === "break" ? "var(--green)" : "var(--indigo)"}">${icon("timer", 18, 2.2)}</div>
+    <div class="grow"><b>${f.phase === "break" ? "Descanso" : f.paused ? "Concentración en pausa" : "Concentrándote"}</b><div class="s">${esc(linkName(f.link))}</div></div><b id="fPill" style="font-variant-numeric:tabular-nums;font-size:20px">${mmss(f.paused ? f.left : f.end - now())}</b></div>`;
+  const r = routineNow();
+  if (r) { const n = rDone(r); out += `<div class="card tap mini-card" data-act="go" data-v="rutinas"><div class="sq" style="background:var(--yellow);font-size:18px">${esc(r.icon || "✨")}</div>
+    <div class="grow"><b>${esc(r.name)}</b><div class="s">${n ? `${n} de ${r.steps.length} · ` : ""}Siguiente: ${esc(r.steps[n].t)}</div></div><span class="chev">${icon("chevR", 18, 2.4)}</span></div>`; }
+  return out;
+}
 function vHoy() {
   const t = today(), k = ymd(t), sc = todayScores();
   const hs = habitsOn(t);
@@ -677,6 +752,7 @@ function vHoy() {
       <div><div class="lk" style="color:var(--r3)">Bienestar</div><div class="lv">${sc.well.p ? pct(sc.well.p) + "<small>%</small>" : "<small>Sin registrar</small>"}</div></div>
     </div>
   </div>
+  ${hoyExtras()}
   <form class="quick" data-submit="quickTask"><input name="t" placeholder="Añadir tarea para hoy…" autocomplete="off" enterkeyhint="done"><button aria-label="Añadir">${icon("plus", 18, 2.6)}</button></form>
 
   <div class="sec"><h2>Hábitos de hoy</h2><button class="lnk" data-act="go" data-v="habitos">Ver todos</button></div>
@@ -691,6 +767,7 @@ function vHoy() {
   <div class="sec"><h2>Próximamente</h2></div>
   ${up.length ? `<div class="group">${up.map(upRow).join("")}</div>` : `<div class="group"><div class="empty" style="padding:20px">Nada importante en los próximos 30 días ✨</div></div>`}
 
+  ${isSunday ? gratitudeCard() : ""}
   <div class="card tap" data-act="go" data-v="revision" style="margin-top:22px;display:flex;align-items:center;gap:14px;cursor:pointer">
     <div class="sq" style="background:var(--orange);width:40px;height:40px;border-radius:11px">${icon("chart", 22, 2.2)}</div>
     <div class="grow"><div style="font-weight:600">${isSunday ? "Es domingo: haz tu revisión semanal" : "Revisión semanal"}</div><div style="font-size:13px;color:var(--label2);margin-top:2px">Tu puntuación de vida y en qué mejorar</div></div>
@@ -701,15 +778,15 @@ function vHoy() {
 function vHabitos() {
   const t = today(), k = ymd(t);
   if (!S.habits.length) return `<div class="group" style="margin-top:16px">${empty("🌱", "Crea tu primer hábito y empieza una racha.", "habits", "Nuevo hábito")}</div>`;
-  const hs = habitsOn(t), done = hs.filter(h => h.log?.[k]).length;
+  const hs = habitsOn(t), done = hs.filter(h => hDone(h, k)).length;
   const days = [...Array(7)].map((_, i) => addDays(t, i - 6));
   const rows = S.habits.map(h => {
-    const col = COLORS[h.color] || COLORS.blue, st = streak(h), on = !!h.log?.[k];
-    const dots = days.map(d => { const dk = ymd(d), sch = isSched(h, d); return `<button class="dot ${h.log?.[dk] ? "done" : ""} ${!sch ? "off" : ""} ${dk === k ? "today" : ""}" style="--c:${col}" data-act="toggleHabit" data-id="${h.id}" data-k="${dk}" title="${fmt(d, { weekday: "long", day: "numeric" })}">${WD[d.getDay()]}</button>`; }).join("");
+    const col = COLORS[h.color] || COLORS.blue, st = streak(h), on = !!hDone(h, k);
+    const dots = days.map(d => { const dk = ymd(d), sch = isSched(h, d); return `<button class="dot ${hDone(h, dk) ? "done" : ""} ${!sch ? "off" : ""} ${dk === k ? "today" : ""}" style="--c:${col}" data-act="toggleHabit" data-id="${h.id}" data-k="${dk}" title="${fmt(d, { weekday: "long", day: "numeric" })}">${WD[d.getDay()]}</button>`; }).join("");
     return `<div class="row tap" data-act="habit" data-id="${h.id}">
       <div class="bubble" style="--c:${col}">${esc(h.icon || "✨")}</div>
-      <div class="grow"><div class="t">${esc(h.name)} ${st ? `<span class="flame">🔥${st}</span>` : ""}</div><div class="dots">${dots}</div></div>
-      ${isSched(h, t) ? chk(on, "toggleHabit", h.id, col) : `<span class="badge">Descanso</span>`}
+      <div class="grow"><div class="t">${esc(h.name)} ${st ? `<span class="flame">🔥${st}</span>` : ""}</div>${hTarget(h) > 1 ? `<div class="s" style="color:${col};font-weight:600">${qtyTxt(h, k)}</div>` : ""}<div class="dots">${dots}</div></div>
+      ${isSched(h, t) ? habitCtl(h, k, col) : `<span class="badge">Descanso</span>`}
     </div>`;
   }).join("");
   return `<div class="card" style="margin-top:16px">
@@ -722,9 +799,10 @@ function vHabitos() {
 
 function vTareas() {
   const k = ymd();
-  const s = seg("tseg", ["Pendientes", "Completadas"]);
+  const s = seg("tseg", ["Pendientes", "Mi día", "Completadas"]);
   let body;
-  if (viewState.tseg === 0) {
+  if (viewState.tseg === 1) body = planner();
+  else if (viewState.tseg === 0) {
     const p = S.tasks.filter(x => !x.done).sort(taskSort);
     const g = [["Atrasadas", p.filter(x => x.due && x.due < k)], ["Hoy", p.filter(x => x.due === k)], ["Próximas", p.filter(x => x.due && x.due > k)], ["Sin fecha", p.filter(x => !x.due)]].filter(x => x[1].length);
     body = g.length ? g.map(([n, l]) => `<div class="sec-s" style="${n === "Atrasadas" ? "color:var(--red)" : ""}">${n} · ${l.length}</div><div class="group">${l.map(taskRow).join("")}</div>`).join("")
@@ -761,27 +839,31 @@ function vDiario() {
     <div class="jlabel"><span>Energía</span></div>
     <div class="energy">${[1, 2, 3, 4, 5].map(e => `<button class="${j.energy === e ? "on" : ""}" data-act="energy" data-e="${e}" data-k="${k}">${"⚡".repeat(1)}${e}</button>`).join("")}</div>
     <div class="jlabel"><span>Una línea sobre tu día</span></div>
-    <textarea class="jt" data-j="text" data-k="${k}" placeholder="¿Qué ha pasado hoy? ¿De qué estás agradecido?">${esc(j.text || "")}</textarea>
+    <textarea class="jt" data-j="text" data-k="${k}" placeholder="¿Qué ha pasado hoy?">${esc(j.text || "")}</textarea>
+    <div class="jlabel"><span>🙏 Tres cosas buenas de hoy</span></div>
+    ${[0, 1, 2].map(i => `<input class="gin" data-j="g${i}" data-k="${k}" value="${esc(j["g" + i] || "")}" placeholder="${["Algo que te ha hecho sonreír", "Alguien a quien agradecer", "Un pequeño logro"][i]}" autocomplete="off">`).join("")}
   </div>
   <div class="sec"><h2>Tu año en píxeles</h2><span style="color:var(--label2);font-size:15px">${y}</span></div>
   <div class="card"><div class="pix">${px}</div>
     <div style="display:flex;gap:10px;justify-content:center;margin-top:12px;font-size:12px;color:var(--label2)">${[1, 2, 3, 4, 5].map(m => `<span style="display:flex;align-items:center;gap:4px"><i style="width:10px;height:10px;border-radius:3px;background:${MOODS[m].c};display:inline-block"></i>${MOODS[m].l}</span>`).join("")}</div>
   </div>
+  ${diaryStats()}
   ${recent.length ? `<div class="sec"><h2>Entradas recientes</h2></div><div class="group">${recent.map(([kk, v]) => `<div class="row tap" data-act="jSet" data-k="${kk}"><div class="bubble" style="--c:${v.mood ? MOODS[v.mood].c : "var(--gray)"}">${v.mood ? MOODS[v.mood].e : "📝"}</div><div class="grow"><div class="s" style="margin:0">${cap(fmt(parseYmd(kk), { weekday: "short", day: "numeric", month: "short" }))}</div><div class="t" style="font-size:15px;white-space:nowrap">${esc(v.text)}</div></div></div>`).join("")}</div>` : ""}`;
 }
 
 function vObjetivos() {
   const H = ["semana", "mes", "año"];
   const s = seg("gseg", ["Semana", "Mes", "Año"]);
-  const list = S.goals.filter(g => (g.horizon || "mes") === H[viewState.gseg]).sort((a, b) => (a.progress || 0) - (b.progress || 0));
-  const all = S.goals.length ? Math.round(avg(S.goals.map(g => g.progress || 0))) : 0;
+  const list = S.goals.filter(g => (g.horizon || "mes") === H[viewState.gseg]).sort((a, b) => gProg(a) - gProg(b));
+  const all = S.goals.length ? Math.round(avg(S.goals.map(gProg))) : 0;
   const body = list.length ? list.map(g => {
-    const p = g.progress || 0, done = p >= 100;
-    const meta = [esc(g.area || "Personal"), g.deadline ? `Hasta el ${shortDate(parseYmd(g.deadline))}` : ""].filter(Boolean).join(" · ");
+    const p = gProg(g), done = p >= 100, steps = g.steps || [], fm = focusMin("goals", g.id);
+    const meta = [esc(g.area || "Personal"), g.deadline ? `Hasta el ${shortDate(parseYmd(g.deadline))}` : "", steps.length ? `${steps.filter(x => x.done).length}/${steps.length} pasos` : "", fm ? `⏱ ${fmtMin(fm)}` : ""].filter(Boolean).join(" · ");
     return `<div class="card goal" data-act="edit" data-coll="goals" data-id="${g.id}">
-      <div class="gt"><div class="t">${done ? "🏆 " : ""}${esc(g.title)}</div>${done ? `<span class="badge green">¡Hecho!</span>` : `<button class="mini" data-act="goalPlus" data-id="${g.id}">+10%</button>`}</div>
+      <div class="gt"><div class="t">${done ? "🏆 " : ""}${esc(g.title)}</div>${done ? `<span class="badge green">¡Hecho!</span>` : steps.length ? "" : `<button class="mini" data-act="goalPlus" data-id="${g.id}">+10%</button>`}</div>
       <div class="meta">${meta}</div>
       <div class="gp">${bar("g" + g.id, p, done ? "var(--green)" : "var(--accent)")}<span class="pct">${p}%</span></div>
+      ${steps.length ? `<div class="gsteps">${steps.map(st => `<button class="gstep ${st.done ? "on" : ""}" data-act="goalStep" data-g="${g.id}" data-s="${st.id}"><span class="chk ${st.done ? "on" : ""}" style="--c:var(--green);width:22px;height:22px">${icon("check", 13, 3)}</span>${esc(st.t)}</button>`).join("")}</div>` : ""}
     </div>`;
   }).join("") : `<div class="group mt">${empty("🎯", "Sin objetivos para este plazo.", "goals", "Nuevo objetivo")}</div>`;
   return `${S.goals.length ? `<div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between"><b>Progreso medio</b><span style="font-weight:700">${all}%</span></div><div style="margin-top:10px">${bar("gall", all, "var(--orange)")}</div></div>` : ""}
@@ -837,11 +919,13 @@ function vOcio() {
 }
 
 function vRevision() {
+  const sg = seg("rseg", ["Semana", "Mes"]);
+  if (viewState.rseg === 1) return sg + `<div class="fade">${vMonth()}</div>`;
   const w = weekStats();
   const pc = v => v == null ? "—" : Math.round(v * 100) + "<small>%</small>";
   const label = w.score >= 80 ? "¡Semana brutal! 🔥" : w.score >= 60 ? "Buena semana 💪" : w.score >= 40 ? "Vas encaminado 🙂" : "Semana para remontar 🌱";
   const ai = S.aiReview;
-  return `<div class="card" style="margin-top:16px">
+  return `${sg}<div class="card" style="margin-top:14px">
       <div style="font-size:13px;font-weight:600;color:var(--label2);margin-bottom:12px">PUNTUACIÓN DE VIDA · ÚLTIMOS 7 DÍAS</div>
       <div class="score-wrap"><div class="score-num">${rings([{ p: w.score / 100, color: "var(--accent)" }], 120, 12, "score")}<b>${w.score}</b></div>
         <div class="brk">${w.parts.map(([n, v, c], i) => `<div><div class="bl"><span>${n}</span><span style="color:var(--label2)">${v == null ? "—" : Math.round(v * 100) + "%"}</span></div>${bar("sc" + i, v == null ? 0 : v * 100, c)}</div>`).join("")}</div></div>
@@ -859,6 +943,7 @@ function vRevision() {
       <div class="row"><div class="bubble" style="--c:var(--green)">${esc(w.best.h.icon)}</div><div class="grow"><div class="s" style="margin:0">Tu mejor hábito</div><div class="t">${esc(w.best.h.name)}</div></div><span class="badge green">${Math.round(w.best.r * 100)}%</span></div>
       ${w.worst && w.worst.r < 1 ? `<div class="row"><div class="bubble" style="--c:var(--orange)">${esc(w.worst.h.icon)}</div><div class="grow"><div class="s" style="margin:0">A mejorar</div><div class="t">${esc(w.worst.h.name)}</div></div><span class="badge orange">${Math.round(w.worst.r * 100)}%</span></div>` : ""}
     </div>` : ""}
+    ${gratitudeCard()}
     <div class="sec"><h2>Análisis con IA</h2></div>
     <div class="card">
       ${ai ? `<div style="font-size:13px;color:var(--label2)">Generado el ${fmt(new Date(ai.u), { day: "numeric", month: "long" })}</div><div class="ai-text">${mdLite(ai.text)}</div>` : `<div style="color:var(--label2);font-size:15px;line-height:1.4">La IA lee el resumen de tu semana y te dice qué ha ido bien, qué mejorar y en qué centrarte.</div>`}
@@ -906,15 +991,339 @@ function vAjustes() {
       <button class="row tap" data-act="import"><div class="sq" style="background:var(--indigo)">${icon("upload", 18, 2.2)}</div><span class="grow">Importar copia</span></button>
       <button class="row tap" data-act="wipe"><div class="sq" style="background:var(--red)">${icon("trash", 18, 2.2)}</div><span class="grow" style="color:var(--red)">Borrar todos los datos</span></button>
     </div>
-    <div class="foot" style="padding-top:28px"><b style="color:var(--label2)">LifeOS 1.0</b></div>`;
+    <div class="foot" style="padding-top:28px"><b style="color:var(--label2)">LifeOS 1.1</b></div>`;
 }
 
 function vMas() {
-  const cnt = { objetivos: S.goals.length, fechas: S.deadlines.length, suscripciones: S.subs.length, cumples: S.people.length, ocio: S.media.length };
+  const cnt = { objetivos: S.goals.length, fechas: S.deadlines.length, suscripciones: S.subs.length, cumples: S.people.length, ocio: S.media.length, rutinas: S.routines.length, mantenimiento: S.maint.length, compra: S.lists.length || "", gastos: S.expenses.length ? money(monthExp(ym()).reduce((a, x) => a + (+x.amount || 0), 0)) : "" };
   const row = v => `<button class="row tap" data-act="go" data-v="${v}"><div class="sq" style="background:${VIEWS[v].c}">${icon(VIEWS[v].i, 17, 2.2)}</div><span class="grow">${VIEWS[v].t}</span><span class="r">${cnt[v] || ""}<span class="chev">${icon("chevR", 16, 2.4)}</span></span></button>`;
-  return `<div class="group ins" style="margin-top:16px">${["objetivos", "fechas", "suscripciones", "cumples", "ocio"].map(row).join("")}</div>
-    <div class="group ins mt">${row("revision")}</div>
+  return `<div class="group ins" style="margin-top:16px">${["rutinas", "concentracion"].map(row).join("")}</div>
+    <div class="group ins mt">${["objetivos", "gastos", "suscripciones", "compra"].map(row).join("")}</div>
+    <div class="group ins mt">${["fechas", "mantenimiento", "cumples", "ocio"].map(row).join("")}</div>
+    <div class="group ins mt">${["asistente", "revision"].map(row).join("")}</div>
     <div class="group ins mt">${row("ajustes")}</div>`;
+}
+
+
+// ---------- planificador del día ----------
+const SLOTS = { manana: ["☀️", "Mañana"], tarde: ["🌤️", "Tarde"], noche: ["🌙", "Noche"] };
+const nowSlot = () => { const h = new Date().getHours(); return h < 14 ? "manana" : h < 20 ? "tarde" : "noche"; };
+function planRow(x, slot) {
+  const k = ymd(), late = x.due && x.due < k;
+  return `<div class="row tap" data-act="edit" data-coll="tasks" data-id="${x.id}" draggable="true" data-drag="${x.id}">
+    ${chk(false, "toggleTask", x.id, "var(--blue)")}
+    <div class="grow"><div class="t">${esc(x.title)}</div>${late ? `<div class="s" style="color:var(--red)">${relDays(daysBetween(today(), parseYmd(x.due)))}</div>` : ""}</div>
+    <div class="slotbtns">${Object.entries(SLOTS).map(([id, [e, l]]) => `<button class="slotbtn ${slot === id ? "on" : ""}" data-act="planSlot" data-id="${x.id}" data-slot="${id}" title="${l}">${e}</button>`).join("")}</div>
+  </div>`;
+}
+function planner() {
+  const k = ymd(), cur = nowSlot();
+  const pool = S.tasks.filter(x => !x.done && (!x.due || x.due <= k));
+  const inSlot = (x, sl) => x.slot === sl && x.slotDay === k;
+  const free = pool.filter(x => !(x.slot && x.slotDay === k)).sort(taskSort);
+  const done = S.tasks.filter(x => x.done && x.slotDay === k).length, planned = pool.filter(x => x.slot && x.slotDay === k).length;
+  let out = `<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>Tu día</b><span style="color:var(--label2);font-size:15px">${done} hechas · ${planned} pendientes</span></div>
+    <div style="margin-top:10px">${bar("plan", (done + planned) ? done / (done + planned) * 100 : 0, "var(--blue)")}</div></div>`;
+  for (const [id, [e, l]] of Object.entries(SLOTS)) {
+    const list = pool.filter(x => inSlot(x, id)).sort(taskSort);
+    out += `<div class="sec-s slot-h ${id === cur ? "now" : ""}" data-drop="${id}">${e} ${l}${id === cur ? ` <span class="badge blue">Ahora</span>` : ""}</div>
+      <div class="group drop" data-drop="${id}">${list.length ? list.map(x => planRow(x, id)).join("") : `<div class="row" style="color:var(--label3);font-size:15px;justify-content:center">${innerWidth >= 900 ? "Arrastra aquí una tarea" : "Elige una tarea de abajo con " + e}</div>`}</div>`;
+  }
+  out += `<div class="sec-s" data-drop="">Sin planificar · ${free.length}</div>
+    <div class="group drop" data-drop="">${free.length ? free.map(x => planRow(x, "")).join("") : `<div class="row" style="color:var(--label3);font-size:15px;justify-content:center">Todo planificado 👌</div>`}</div>
+    <p class="note">Toca ☀️ 🌤️ 🌙 para colocar cada tarea en la mañana, la tarde o la noche de hoy${innerWidth >= 900 ? ", o arrástrala" : ""}.</p>`;
+  return out;
+}
+function setSlot(id, slot) {
+  const x = S.tasks.find(t => t.id === id); if (!x) return;
+  const k = ymd();
+  if (!slot || (x.slot === slot && x.slotDay === k)) { x.slot = ""; x.slotDay = ""; }
+  else { x.slot = slot; x.slotDay = k; if (!x.due || x.due < k) x.due = k; haptic(); }
+  touch(x); save(); rerender();
+}
+document.addEventListener("dragstart", e => { const r = e.target.closest?.("[data-drag]"); if (r) { e.dataTransfer.setData("text/plain", r.dataset.drag); r.classList.add("dragging"); } });
+document.addEventListener("dragend", e => { const r = e.target.closest?.("[data-drag]"); if (r) r.classList.remove("dragging"); $$(".drop.over").forEach(d => d.classList.remove("over")); });
+document.addEventListener("dragover", e => { const d = e.target.closest?.("[data-drop]"); if (d) { e.preventDefault(); $$(".drop.over").forEach(x => x !== d && x.classList.remove("over")); d.classList.add("over"); } });
+document.addEventListener("drop", e => { const d = e.target.closest?.("[data-drop]"); if (!d) return; e.preventDefault(); const id = e.dataTransfer.getData("text/plain"); if (id) setSlot(id, d.dataset.drop || ""); });
+
+// ---------- rutinas ----------
+const rKey = () => ymd();
+const rDone = r => Math.min((r.steps || []).length, +(r.log && r.log[rKey()]) || 0);
+const RT = "lifeos:rtimer";
+const getRT = () => { try { return JSON.parse(localStorage.getItem(RT)) || null; } catch (e) { return null; } };
+const setRT = v => { if (v) localStorage.setItem(RT, JSON.stringify(v)); else localStorage.removeItem(RT); };
+const mmss = ms => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${pad(t % 60)}`; };
+const ROUTINE_PRESETS = {
+  manana: { name: "Rutina de mañana", icon: "☀️", when: "manana", reminder: "07:30", steps: [["Levantarme sin mirar el móvil", 0], ["Beber un vaso de agua", 0], ["Hacer la cama", 2], ["Rezar", 5], ["Ducha", 10], ["Desayunar", 15]] },
+  noche: { name: "Rutina de noche", icon: "🌙", when: "noche", reminder: "23:00", steps: [["Preparar la ropa de mañana", 5], ["Recoger la habitación", 10], ["Leer", 20], ["Examen del día y oración", 5], ["Móvil fuera de la cama", 0]] },
+};
+function addPreset(key) {
+  const p = ROUTINE_PRESETS[key]; if (!p) return;
+  S.routines.push(touch({ id: uid(), c: now(), name: p.name, icon: p.icon, when: p.when, reminder: p.reminder, steps: p.steps.map(([t, min]) => ({ id: uid(), t, min })), log: {} }));
+  save(); rerender(); toast("Rutina añadida ✓");
+}
+function routineCard(r) {
+  const steps = r.steps || [], n = rDone(r), rt = getRT(), all = steps.length && n >= steps.length;
+  const rows = steps.map((st, i) => {
+    const on = i < n, cur = i === n, run = rt && rt.rid === r.id && rt.i === i;
+    return `<div class="row tap rstep ${cur ? "cur" : ""} ${on ? "ok" : ""}" data-act="rStep" data-id="${r.id}" data-i="${i}">
+      <div class="chk ${on ? "on" : ""}" style="--c:var(--green)">${on ? icon("check", 16, 3) : `<b style="font-size:13px;color:var(--label2)">${i + 1}</b>`}</div>
+      <div class="grow"><div class="t" style="${on ? "color:var(--label2);text-decoration:line-through" : ""}">${esc(st.t)}</div></div>
+      ${run ? `<span class="badge blue" data-countdown="${rt.end}">${mmss(rt.end - now())}</span><button class="mini" data-act="rStop">Parar</button>`
+        : st.min > 0 && cur ? `<button class="mini" data-act="rPlay" data-id="${r.id}" data-i="${i}">▶ ${st.min} min</button>`
+        : st.min > 0 ? `<span class="badge">${st.min} min</span>` : ""}
+    </div>`;
+  }).join("");
+  const total = steps.reduce((a, x) => a + (+x.min || 0), 0);
+  return `<div class="sec"><h2>${esc(r.icon || "✨")} ${esc(r.name)}</h2><button class="lnk" data-act="edit" data-coll="routines" data-id="${r.id}">Editar</button></div>
+    <div class="card" style="padding:12px 16px 14px">
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--label2);font-weight:600;margin-bottom:8px"><span>${all ? "🎉 ¡Rutina completada!" : `${n} de ${steps.length} pasos`}${total ? ` · unos ${total} min` : ""}${r.reminder ? ` · ⏰ ${r.reminder}` : ""}</span>
+      ${n ? `<button class="lnk" style="color:var(--accent);font-size:13px" data-act="rReset" data-id="${r.id}">Reiniciar</button>` : ""}</div>
+      ${bar("rt" + r.id, steps.length ? n / steps.length * 100 : 0, "var(--green)")}
+    </div>
+    <div class="group" style="margin-top:10px">${rows || `<div class="row" style="color:var(--label3)">Añade pasos en «Editar»</div>`}</div>`;
+}
+function vRutinas() {
+  if (!S.routines.length) return `<div class="group" style="margin-top:16px"><div class="empty"><div class="e">🌅</div>Crea tus rutinas de mañana y de noche: pasos en orden, con temporizador si quieres.<br>
+    <button class="pill" data-act="rPreset" data-k="manana">☀️ Rutina de mañana</button> <button class="pill" data-act="rPreset" data-k="noche">🌙 Rutina de noche</button><br>
+    <button class="pill ghost" data-act="edit" data-coll="routines">${icon("plus", 16, 2.4)} Crear desde cero</button></div></div>`;
+  const order = { manana: 0, otra: 1, noche: 2 };
+  return [...S.routines].sort((a, b) => (order[a.when] ?? 1) - (order[b.when] ?? 1)).map(routineCard).join("") +
+    `<p class="note">Los pasos se marcan en orden. Toca el último paso hecho para desmarcarlo.</p>`;
+}
+function routineNow() {
+  const h = new Date().getHours(), want = h < 14 ? "manana" : h >= 19 ? "noche" : null;
+  return S.routines.find(r => r.when === want && (r.steps || []).length && rDone(r) < r.steps.length);
+}
+function rTick() {
+  const rt = getRT();
+  if (rt && now() >= rt.end) {
+    setRT(null);
+    const r = S.routines.find(x => x.id === rt.rid);
+    if (r) {
+      const st = r.steps[rt.i];
+      if (rDone(r) === rt.i) { r.log = r.log || {}; r.log[rKey()] = rt.i + 1; touch(r); save(); }
+      haptic(); toast(`✅ ${st ? st.t : "Paso"} terminado`);
+      if (S.settings.notif && "Notification" in window && Notification.permission === "granted") notify(`${r.icon || "⏱"} ${r.name}`, `${st ? st.t : "Paso"} terminado. ¡Siguiente!`, "rt-" + r.id);
+      if (current === "rutinas" || current === "hoy") rerender();
+    }
+  }
+}
+
+
+// ---------- gastos ----------
+const ECATS = { super: ["🛒", "Súper"], comida: ["🍔", "Comer fuera"], transporte: ["🚗", "Transporte"], casa: ["🏠", "Casa"], ocio: ["🎉", "Ocio"], ropa: ["👕", "Ropa"], salud: ["💊", "Salud"], regalos: ["🎁", "Regalos"], otros: ["📦", "Otros"] };
+const ECOL = { super: "#30d158", comida: "#ff9f0a", transporte: "#0a84ff", casa: "#a2845e", ocio: "#bf5af2", ropa: "#ff375f", salud: "#40c8e0", regalos: "#ff453a", otros: "#8e8e93" };
+const ym = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+const monthExp = m => S.expenses.filter(x => (x.date || "").startsWith(m));
+function vGastos() {
+  const m = viewState.emonth || ym(), [Y, M] = m.split("-").map(Number), isCur = m === ym();
+  const list = monthExp(m), tot = list.reduce((a, x) => a + (+x.amount || 0), 0);
+  const pm = ym(new Date(Y, M - 2, 1)), ptot = monthExp(pm).reduce((a, x) => a + (+x.amount || 0), 0);
+  const diff = ptot ? Math.round((tot - ptot) / ptot * 100) : null;
+  const byCat = Object.keys(ECATS).map(c => [c, list.filter(x => x.cat === c).reduce((a, x) => a + (+x.amount || 0), 0)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+  const subsM = S.subs.reduce((a, x) => a + monthly(x), 0), cat = viewState.ecat || "super";
+  const days = {}; list.forEach(x => (days[x.date] = days[x.date] || []).push(x));
+  return `<div class="card" style="margin-top:16px">
+      <div class="jnav" style="margin-bottom:6px"><button data-act="eMonth" data-n="-1" aria-label="Mes anterior">${icon("chevL", 18, 2.4)}</button><b>${cap(fmt(new Date(Y, M - 1, 1), { month: "long", year: "numeric" }))}</b><button data-act="eMonth" data-n="1" ${isCur ? "disabled" : ""} aria-label="Mes siguiente">${icon("chevR", 18, 2.4)}</button></div>
+      <div class="big-money" style="text-align:center">${money(tot)}</div>
+      <div style="text-align:center;color:var(--label2);font-size:15px">${diff == null ? `${list.length} gastos` : `${diff > 0 ? "▲" : "▼"} ${Math.abs(diff)} % que el mes anterior`}${subsM ? ` · + ${money(subsM)} en suscripciones` : ""}</div>
+    </div>
+    ${isCur ? `<form class="card" data-submit="quickExpense" style="margin-top:12px">
+      <div style="display:flex;gap:8px"><input name="a" class="eamount" inputmode="decimal" placeholder="0,00 €" autocomplete="off" enterkeyhint="done"><input name="n" class="enote" placeholder="Nota (opcional)" autocomplete="off"></div>
+      <div class="echips">${Object.entries(ECATS).map(([k, [e, l]]) => `<button type="button" class="echip ${k === cat ? "on" : ""}" data-act="eCat" data-c="${k}">${e} ${l}</button>`).join("")}</div>
+      <button class="pill" style="width:100%;justify-content:center;margin-top:10px">${icon("plus", 16, 2.4)} Añadir gasto</button>
+    </form>` : ""}
+    ${byCat.length ? `<div class="sec"><h2>Por categoría</h2></div><div class="card">${byCat.map(([c, v]) => `<div style="margin:6px 0 12px"><div class="bl" style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px"><span>${ECATS[c][0]} ${ECATS[c][1]}</span><b>${money(v)}</b></div>${bar("ec" + c, tot ? v / tot * 100 : 0, ECOL[c])}</div>`).join("")}</div>` : ""}
+    ${Object.keys(days).length ? Object.keys(days).sort().reverse().map(d => `<div class="sec-s">${cap(fmt(parseYmd(d), { weekday: "long", day: "numeric", month: "long" }))} · ${money(days[d].reduce((a, x) => a + (+x.amount || 0), 0))}</div>
+      <div class="group">${days[d].map(x => `<div class="row tap" data-act="edit" data-coll="expenses" data-id="${x.id}"><div class="bubble" style="--c:${ECOL[x.cat] || "#8e8e93"}">${(ECATS[x.cat] || ECATS.otros)[0]}</div><div class="grow"><div class="t">${esc(x.note || (ECATS[x.cat] || ECATS.otros)[1])}</div>${x.note ? `<div class="s">${(ECATS[x.cat] || ECATS.otros)[1]}</div>` : ""}</div><b>${money(+x.amount)}</b></div>`).join("")}</div>`).join("")
+      : `<div class="group mt"><div class="empty"><div class="e">💶</div>Sin gastos este mes.</div></div>`}`;
+}
+
+// ---------- mantenimiento ----------
+const MCATS = { casa: ["🏠", "Casa"], coche: ["🚗", "Coche"], otro: ["🔧", "Otro"] };
+const MUNITS = { dias: ["día", "días"], semanas: ["semana", "semanas"], meses: ["mes", "meses"], anos: ["año", "años"] };
+function addEvery(d, n, u) { const x = new Date(d); n = Math.max(1, +n || 1); if (u === "dias") x.setDate(x.getDate() + n); else if (u === "semanas") x.setDate(x.getDate() + 7 * n); else if (u === "anos") x.setFullYear(x.getFullYear() + n); else x.setMonth(x.getMonth() + n); return x; }
+function nextMaint(m) { const d = addEvery(parseYmd(m.last || ymd()), m.every, m.unit); return { date: d, days: daysBetween(today(), d) }; }
+const MAINT_PRESETS = [["Cambiar el filtro del agua", "casa", 6, "meses"], ["Limpiar el filtro de la campana", "casa", 3, "meses"], ["Revisar la presión de las ruedas", "coche", 1, "meses"], ["Cambio de aceite", "coche", 1, "anos"], ["Limpiar el filtro del aire acondicionado", "casa", 6, "meses"]];
+function vMant() {
+  const list = S.maint.map(m => ({ m, n: nextMaint(m) })).sort((a, b) => a.n.days - b.n.days);
+  const presets = MAINT_PRESETS.filter(p => !S.maint.some(m => m.title === p[0]));
+  return `${list.length ? `<div class="group" style="margin-top:16px">${list.map(({ m, n }) => `<div class="row tap" data-act="edit" data-coll="maint" data-id="${m.id}">
+      <div class="bubble" style="--c:#a2845e">${(MCATS[m.cat] || MCATS.otro)[0]}</div>
+      <div class="grow"><div class="t">${esc(m.title)}</div><div class="s">Cada ${m.every > 1 ? m.every + " " + MUNITS[m.unit || "meses"][1] : MUNITS[m.unit || "meses"][0]} · toca el ${shortDate(n.date)}${m.last ? ` · última: ${shortDate(parseYmd(m.last))}` : ""}</div></div>
+      ${n.days <= 7 ? dayBadge(n.days) : `<span class="badge">${n.days} d</span>`}<button class="mini" data-act="maintDone" data-id="${m.id}">Hecho</button></div>`).join("")}</div>`
+    : `<div class="group" style="margin-top:16px">${empty("🔧", "Tareas que se repiten en casa y en el coche.<br>Al marcarlas como hechas se programan solas otra vez.", "maint", "Añadir")}</div>`}
+    ${presets.length ? `<div class="sec-s">Ideas rápidas</div><div class="echips" style="padding:0 4px">${presets.map((p, i) => `<button class="echip" data-act="maintPreset" data-i="${MAINT_PRESETS.indexOf(p)}">${MCATS[p[1]][0]} ${p[0]} · ${p[2]} ${MUNITS[p[3]][p[2] > 1 ? 1 : 0]}</button>`).join("")}</div>` : ""}`;
+}
+
+// ---------- lista de la compra compartida ----------
+const LIST_API = "/api/list";
+const listCache = {};
+async function listApi(method, body, q = "") {
+  const r = await fetch(LIST_API + q, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "Error " + r.status); return d;
+}
+async function loadList(code, quiet) {
+  if (!code) return;
+  try { const d = await listApi("GET", null, "?code=" + encodeURIComponent(code)); listCache[code] = { ...d, err: null, t: now() }; }
+  catch (e) { listCache[code] = { ...(listCache[code] || {}), err: e.message }; }
+  if (current === "compra") updateListBox();
+}
+const curList = () => { const c = viewState.listCode; return S.lists.find(l => l.code === c) || S.lists[0]; };
+function listBoxHTML(l) {
+  const c = listCache[l.code];
+  if (!c || (!c.items && !c.err)) return `<div class="row" style="justify-content:center;color:var(--label2)">Cargando…</div>`;
+  if (c.err && !c.items) return `<div class="row" style="justify-content:center;color:var(--red);text-align:center">No se puede conectar con el servidor.<br>${esc(c.err)}</div>`;
+  const items = [...c.items].sort((a, b) => (a.done - b.done) || (a.u - b.u));
+  if (!items.length) return `<div class="empty" style="padding:22px">La lista está vacía 🛒</div>`;
+  return items.map(it => `<div class="row tap" data-act="listToggle" data-id="${esc(it.id)}">
+    ${chk(it.done, "listToggle", it.id, "var(--green)")}
+    <div class="grow"><div class="t" style="${it.done ? "color:var(--label2);text-decoration:line-through" : ""}">${esc(it.text)}</div></div></div>`).join("");
+}
+function updateListBox() { const l = curList(), b = $("#listBox"); if (l && b) b.innerHTML = listBoxHTML(l); const n = $("#listName"); if (l && n && listCache[l.code]?.name) n.textContent = listCache[l.code].name; }
+function vCompra() {
+  if (!S.lists.length) return `<div class="group" style="margin-top:16px"><div class="empty"><div class="e">🛒</div>Crea una lista y comparte su código con tu familia o amigos: veréis la misma lista en tiempo real.<br>
+    <button class="pill" data-act="listNew">${icon("plus", 16, 2.4)} Crear lista</button> <button class="pill ghost" data-act="listJoin">Unirme con un código</button></div></div>`;
+  const l = curList(); viewState.listCode = l.code;
+  if (!listCache[l.code]) loadList(l.code);
+  const c = listCache[l.code] || {}, nDone = (c.items || []).filter(x => x.done).length;
+  return `${S.lists.length > 1 ? `<div class="echips" style="margin-top:14px">${S.lists.map(x => `<button class="echip ${x.code === l.code ? "on" : ""}" data-act="listPick" data-c="${x.code}">${esc(listCache[x.code]?.name || x.name)}</button>`).join("")}</div>` : ""}
+    <div class="card" style="margin-top:14px;display:flex;align-items:center;gap:12px">
+      <div class="grow"><div style="font-weight:700;font-size:20px" id="listName">${esc(c.name || l.name)}</div><div style="color:var(--label2);font-size:15px">Código: <b style="letter-spacing:2px;color:var(--label)">${esc(l.code)}</b></div></div>
+      <button class="mini" data-act="listShare">Compartir</button>
+    </div>
+    <form class="quick" data-submit="listAdd"><input name="t" placeholder="Añadir a la lista…" autocomplete="off" enterkeyhint="done"><button aria-label="Añadir">${icon("plus", 18, 2.6)}</button></form>
+    <div class="group mt" id="listBox">${listBoxHTML(l)}</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+      ${nDone ? `<button class="pill ghost" data-act="listClear">${icon("trash", 16)} Quitar comprados</button>` : ""}
+      <button class="pill ghost" data-act="listNew">${icon("plus", 16, 2.4)} Otra lista</button><button class="pill ghost" data-act="listJoin">Unirme</button>
+      <button class="pill ghost" style="color:var(--red)" data-act="listLeave">Salir de esta lista</button>
+    </div>
+    <p class="note">Quien tenga el código puede ver y editar la lista. Se actualiza sola cada pocos segundos.</p>`;
+}
+function promptSheet(title, ph, label, cb, opts = {}) {
+  openSheet({ title, saveLabel: label, html: `<div class="group"><div class="row"><input class="in-title" name="v" placeholder="${esc(ph)}" ${opts.code ? 'style="text-transform:uppercase;letter-spacing:3px" maxlength="6" autocapitalize="characters"' : ""} autocomplete="off"></div></div>${opts.note ? `<p class="note">${opts.note}</p>` : ""}`,
+    onSave(form) { const v = String(new FormData(form).get("v") || "").trim(); if (!v) { toast("Escribe algo"); return false; } cb(v); } });
+}
+
+
+// ---------- concentración (pomodoro) ----------
+const FK = "lifeos:focus";
+const FPRE = [[25, 5], [50, 10], [90, 15]];
+const getF = () => { try { return JSON.parse(localStorage.getItem(FK)) || { phase: "idle" }; } catch (e) { return { phase: "idle" }; } };
+const setF = v => localStorage.setItem(FK, JSON.stringify(v));
+const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}` : `${m} min`;
+let _fmCache = null, _fmKey = "";
+function focusMin(coll, id) {
+  const key = S.focusLog.length + ":" + (S.focusLog[S.focusLog.length - 1]?.id || "");
+  if (key !== _fmKey) { _fmKey = key; _fmCache = {}; for (const f of S.focusLog) if (f.link) _fmCache[f.link] = (_fmCache[f.link] || 0) + (+f.min || 0); }
+  return _fmCache[coll + ":" + id] || 0;
+}
+function linkName(link) {
+  if (!link) return "Sin vincular";
+  const [c, id] = link.split(":"), it = (S[c] || []).find(x => x.id === id);
+  return it ? (c === "goals" ? "🎯 " : "☑️ ") + it.title : "Elemento borrado";
+}
+function vFocus() {
+  const f = getF(), pre = FPRE[viewState.fpre ?? 0], running = f.phase !== "idle";
+  const total = running ? (f.phase === "focus" ? f.dur : f.brk) * 60000 : pre[0] * 60000;
+  const left = running ? (f.paused ? f.left : f.end - now()) : total;
+  const C = 2 * Math.PI * 110, off = C * (1 - Math.max(0, Math.min(1, left / total)));
+  const todayMin = S.focusLog.filter(x => x.date === ymd()).reduce((a, x) => a + (+x.min || 0), 0);
+  const wk = +addDays(today(), -6), weekMin = S.focusLog.filter(x => (x.c || 0) >= wk).reduce((a, x) => a + (+x.min || 0), 0);
+  const tot = {}; S.focusLog.forEach(x => { if (x.link) tot[x.link] = (tot[x.link] || 0) + (+x.min || 0); });
+  const top = Object.entries(tot).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const pend = S.tasks.filter(x => !x.done), goals = S.goals.filter(g => gProg(g) < 100), sel = running ? f.link : (viewState.flink || "");
+  const col = f.phase === "break" ? "var(--green)" : "var(--accent)";
+  return `${running ? "" : seg("fpre", FPRE.map(([a, b]) => `${a} + ${b}`))}
+    <div class="card focus-card" style="margin-top:14px">
+      <div class="focus-ring"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="110" fill="none" stroke="var(--fill2)" stroke-width="10"/>
+        <circle id="fRing" cx="120" cy="120" r="110" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset 1s linear"/></svg>
+        <div class="focus-in"><div class="focus-ph">${f.phase === "break" ? "☕ Descanso" : running ? (f.paused ? "⏸ En pausa" : "🎯 Concentración") : "Listo para empezar"}</div>
+          <div class="focus-time" id="fTime">${mmss(left)}</div>
+          <div class="focus-ph" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(linkName(sel))}</div></div>
+      </div>
+      ${running ? "" : `<label class="row" style="padding:10px 0 0"><span class="fl">Apuntar el tiempo en</span><select class="in-r" id="fLink" data-change="flink">
+        <option value="">Sin vincular</option>
+        ${pend.length ? `<optgroup label="Tareas">${pend.map(x => `<option value="tasks:${x.id}" ${sel === "tasks:" + x.id ? "selected" : ""}>${esc(x.title)}</option>`).join("")}</optgroup>` : ""}
+        ${goals.length ? `<optgroup label="Objetivos">${goals.map(x => `<option value="goals:${x.id}" ${sel === "goals:" + x.id ? "selected" : ""}>${esc(x.title)}</option>`).join("")}</optgroup>` : ""}
+      </select></label>`}
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
+        ${!running ? `<button class="pill" data-act="fStart">▶ Empezar ${pre[0]} min</button>`
+          : `${f.paused ? `<button class="pill" data-act="fResume">▶ Seguir</button>` : `<button class="pill" data-act="fPause">⏸ Pausar</button>`}
+             <button class="pill ghost" data-act="fStop">${f.phase === "break" ? "Saltar descanso" : "Terminar"}</button>`}
+      </div>
+    </div>
+    <div class="grid2"><div class="stat"><div class="k">⏱ Hoy</div><div class="v" style="font-size:24px">${fmtMin(todayMin)}</div></div><div class="stat"><div class="k">📅 7 días</div><div class="v" style="font-size:24px">${fmtMin(weekMin)}</div></div></div>
+    ${top.length ? `<div class="sec"><h2>Dónde va tu tiempo</h2></div><div class="group">${top.map(([l, m]) => `<div class="row"><div class="grow"><div class="t" style="font-size:15px">${esc(linkName(l))}</div></div><b>${fmtMin(m)}</b></div>`).join("")}</div>` : ""}
+    <p class="note">Al terminar cada bloque se apunta el tiempo y empieza el descanso. Si sales de la app, el temporizador sigue contando.</p>`;
+}
+function fFinish(f, silentAt) {
+  // termina la fase actual
+  if (f.phase === "focus") {
+    S.focusLog.push(touch({ id: uid(), c: now(), date: ymd(), min: f.dur, link: f.link || "" })); save();
+    const brkEnd = (silentAt || now()) + f.brk * 60000;
+    if (brkEnd <= now()) setF({ phase: "idle" }); else setF({ ...f, phase: "break", end: brkEnd, paused: false });
+    haptic(); toast(`🎉 ${f.dur} min de concentración apuntados`);
+    if (S.settings.notif && "Notification" in window && Notification.permission === "granted" && !pushActive()) notify("🎯 Bloque terminado", `${f.dur} min de concentración. Ahora descansa ${f.brk} min.`, "focus");
+  } else {
+    setF({ phase: "idle" }); toast("☕ Descanso terminado");
+    if (S.settings.notif && "Notification" in window && Notification.permission === "granted" && !pushActive()) notify("☕ Descanso terminado", "¿Otro bloque?", "focus");
+  }
+  schedulePushNow();
+  if (current === "concentracion" || current === "hoy") rerender();
+}
+function fTick() {
+  const f = getF(); if (f.phase === "idle" || f.paused) return;
+  if (now() >= f.end) { const at = f.end; fFinish(f, at); return; }
+  const t = $("#fTime"); if (t) t.textContent = mmss(f.end - now());
+  const r = $("#fRing"); if (r) { const total = (f.phase === "focus" ? f.dur : f.brk) * 60000, C = 2 * Math.PI * 110; r.setAttribute("stroke-dashoffset", (C * (1 - (f.end - now()) / total)).toFixed(1)); }
+  const pill = $("#fPill"); if (pill) pill.textContent = mmss(f.end - now());
+}
+setInterval(() => { fTick(); rTick(); $$("[data-countdown]").forEach(e => e.textContent = mmss(+e.dataset.countdown - now())); }, 1000);
+
+// ---------- estadísticas del diario ----------
+function diaryStats() {
+  const t = today(), keys = [...Array(60)].map((_, i) => ymd(addDays(t, -i)));
+  const es = keys.map(k => ({ k, ...(S.journal[k] || {}) })).filter(e => e.mood || e.sleep || e.energy);
+  if (es.length < 5) return `<div class="sec"><h2>Estadísticas</h2></div><div class="card" style="color:var(--label2);font-size:15px">Registra tu ánimo y tu sueño unos días más y aquí verás cómo se relacionan. Llevas ${es.length} de 5.</div>`;
+  const a = (arr, f) => avg(arr.map(f).filter(v => v != null && !isNaN(v)));
+  const ins = [];
+  const good = es.filter(e => e.sleep >= 7 && e.mood), bad = es.filter(e => e.sleep > 0 && e.sleep < 7 && e.mood);
+  if (good.length >= 2 && bad.length >= 2) { const g = a(good, e => e.mood), b = a(bad, e => e.mood); ins.push(["😴", `Cuando duermes 7 h o más, tu ánimo medio es <b>${g.toFixed(1)}</b>; con menos sueño, <b>${b.toFixed(1)}</b>.`]); }
+  const eg = es.filter(e => e.sleep >= 7 && e.energy), eb = es.filter(e => e.sleep > 0 && e.sleep < 7 && e.energy);
+  if (eg.length >= 2 && eb.length >= 2) { const g = a(eg, e => e.energy), b = a(eb, e => e.energy); ins.push(["⚡", `Tu energía media es <b>${g.toFixed(1)}</b> durmiendo bien y <b>${b.toFixed(1)}</b> durmiendo poco.`]); }
+  const byWd = [0, 1, 2, 3, 4, 5, 6].map(w => es.filter(e => e.mood && parseYmd(e.k).getDay() === w)).map((l, w) => [w, l.length >= 2 ? a(l, e => e.mood) : null]).filter(x => x[1] != null);
+  if (byWd.length >= 3) { const best = byWd.sort((x, y) => y[1] - x[1])[0]; ins.push(["📅", `Tu mejor día de la semana suele ser el <b>${fmt(addDays(t, (best[0] - t.getDay() + 7) % 7), { weekday: "long" })}</b> (ánimo ${best[1].toFixed(1)}).`]); }
+  const fd = es.filter(e => e.mood).map(e => [e.mood, S.focusLog.filter(f => f.date === e.k).reduce((x, f) => x + (+f.min || 0), 0)]);
+  const fy = fd.filter(x => x[1] > 0), fn = fd.filter(x => x[1] === 0);
+  if (fy.length >= 2 && fn.length >= 2) ins.push(["🎯", `Los días que te concentras tu ánimo es <b>${avg(fy.map(x => x[0])).toFixed(1)}</b>; los que no, <b>${avg(fn.map(x => x[0])).toFixed(1)}</b>.`]);
+  const ms = a(es.slice(0, 30), e => e.mood), ss = a(es.slice(0, 30), e => e.sleep || null);
+  // gráfica de 30 días
+  const days30 = [...Array(30)].map((_, i) => ymd(addDays(t, i - 29)));
+  const W = 300, H = 110, x = i => 6 + i * (W - 12) / 29;
+  const mPts = days30.map((k, i) => S.journal[k]?.mood ? [x(i), H - 8 - (S.journal[k].mood - 1) / 4 * (H - 20)] : null);
+  let path = "", pen = false; mPts.forEach(p => { if (p) { path += (pen ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); pen = true; } else pen = false; });
+  const bars = days30.map((k, i) => { const v = S.journal[k]?.sleep; return v ? `<rect x="${(x(i) - 3.5).toFixed(1)}" y="${(H - 4 - v / 12 * (H - 14)).toFixed(1)}" width="7" height="${(v / 12 * (H - 14)).toFixed(1)}" rx="2" fill="var(--indigo)" opacity=".35"/>` : ""; }).join("");
+  return `<div class="sec"><h2>Estadísticas</h2><span style="color:var(--label2);font-size:15px">Últimos 30 días</span></div>
+    <div class="card">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${bars}<path d="${path}" fill="none" stroke="var(--purple)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${mPts.filter(Boolean).map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="var(--purple)"/>`).join("")}</svg>
+      <div style="display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--label2);margin-top:6px"><span><i style="display:inline-block;width:10px;height:3px;background:var(--purple);border-radius:2px;vertical-align:middle"></i> Ánimo</span><span><i style="display:inline-block;width:10px;height:10px;background:var(--indigo);opacity:.4;border-radius:2px;vertical-align:middle"></i> Horas de sueño</span></div>
+      <div class="grid2" style="margin-top:10px"><div class="stat" style="box-shadow:none;background:var(--fill)"><div class="k">Ánimo medio</div><div class="v" style="font-size:24px">${ms ? ms.toFixed(1) : "—"}<small>/5</small></div></div><div class="stat" style="box-shadow:none;background:var(--fill)"><div class="k">Sueño medio</div><div class="v" style="font-size:24px">${ss ? ss.toFixed(1) : "—"}<small> h</small></div></div></div>
+    </div>
+    ${ins.length ? `<div class="group mt">${ins.map(([e, txt]) => `<div class="row"><div class="bubble" style="--c:var(--purple)">${e}</div><div class="grow" style="font-size:15px;line-height:1.35">${txt}</div></div>`).join("")}</div>` : ""}`;
+}
+
+// ---------- gratitud ----------
+function weekGratitude() {
+  const out = [];
+  for (let i = 6; i >= 0; i--) { const k = ymd(addDays(today(), -i)), j = S.journal[k] || {}; for (const g of [j.g0, j.g1, j.g2]) if (g && g.trim()) out.push([k, g.trim()]); }
+  return out;
+}
+function gratitudeCard(title = "Tu gratitud de la semana") {
+  const g = weekGratitude(); if (!g.length) return "";
+  return `<div class="sec"><h2>🙏 ${title}</h2></div><div class="group">${g.slice(-12).map(([k, txt]) => `<div class="row"><div class="grow"><div class="t" style="font-size:15px">${esc(txt)}</div><div class="s">${cap(fmt(parseYmd(k), { weekday: "long" }))}</div></div></div>`).join("")}</div>`;
 }
 
 // ---------- render ----------
@@ -943,16 +1352,18 @@ function go(v) { if (!VIEWS[v]) v = "hoy"; if (v === current) { window.scrollTo(
 function buildChrome() {
   const si = v => `<button class="side-item" data-act="go" data-v="${v}"><span class="sq" style="background:${VIEWS[v].c}">${icon(VIEWS[v].i, 15, 2.3)}</span>${VIEWS[v].t}<span class="cnt" data-cnt="${v}"></span></button>`;
   $("#sidebar").innerHTML = `<div class="brand"><img src="icon-192.png" alt="">LifeOS</div>
-    ${["hoy", "habitos", "tareas", "diario"].map(si).join("")}
-    <div class="side-sec">Vida</div>${["objetivos", "fechas", "suscripciones", "cumples", "ocio"].map(si).join("")}
-    <div class="side-sec">General</div>${["revision", "ajustes"].map(si).join("")}
+    ${["hoy", "habitos", "tareas", "rutinas", "diario", "concentracion"].map(si).join("")}
+    <div class="side-sec">Vida</div>${["objetivos", "gastos", "suscripciones", "compra", "fechas", "mantenimiento", "cumples", "ocio"].map(si).join("")}
+    <div class="side-sec">General</div>${["asistente", "revision", "ajustes"].map(si).join("")}
     <div class="side-foot" id="sideSync">${icon("cloud", 14, 2)} <span>Solo en este dispositivo</span></div>`;
   $("#tabbar").innerHTML = ["hoy", "habitos", "tareas", "diario", "mas"].map(v => `<button class="tab" data-act="go" data-v="${v}">${icon(VIEWS[v].i, 25, 1.9)}<span>${VIEWS[v].t}</span></button>`).join("");
 }
 function updateSideCounts() {
   const k = ymd();
-  const c = { habitos: habitsOn(today()).filter(h => !h.log?.[k]).length || "", tareas: S.tasks.filter(x => !x.done && x.due && x.due <= k).length || "",
-    fechas: S.deadlines.filter(d => daysBetween(today(), parseYmd(d.date)) <= 30).length || "" };
+  const c = { habitos: habitsOn(today()).filter(h => !hDone(h, k)).length || "", tareas: S.tasks.filter(x => !x.done && x.due && x.due <= k).length || "",
+    fechas: S.deadlines.filter(d => daysBetween(today(), parseYmd(d.date)) <= 30).length || "",
+    mantenimiento: S.maint.filter(m => nextMaint(m).days <= 7).length || "",
+    rutinas: S.routines.filter(r => (r.steps || []).length && rDone(r) < r.steps.length).length || "" };
   $$("[data-cnt]").forEach(e => e.textContent = c[e.dataset.cnt] ?? "");
   const ss = $("#sideSync span");
   if (ss) ss.textContent = Cloud.user ? (Cloud.status === "syncing" ? "Sincronizando…" : Cloud.status === "error" ? "Error de sincronización" : `Sincronizado · ${Cloud.user.username}`) : "Solo en este dispositivo";
@@ -1006,8 +1417,28 @@ const SCHEMA = {
     { n: "name", ty: "title", ph: "Nombre del hábito", req: 1 },
     { n: "icon", ty: "emoji", l: "Icono", opts: ["💧", "📖", "🙏", "🏋️", "🚶", "🧘", "🥗", "😴", "🦷", "📵", "✍️", "📚", "💊", "🧹", "💰", "🎸", "🍎", "☀️"] },
     { n: "color", ty: "color", l: "Color" },
+    { n: "target", ty: "int", l: "Meta diaria", ph: "1 = sí / no" },
+    { n: "unit", ty: "text", l: "Unidad", ph: "vasos, páginas, min…" },
     { n: "days", ty: "days", l: "Qué días" },
     { n: "reminder", ty: "time", l: "Recordatorio" }] },
+  routines: { n: "Nueva rutina", e: "Editar rutina", d: { icon: "☀️", when: "manana", reminder: "", steps: [], log: {} }, f: [
+    { n: "name", ty: "title", ph: "Nombre de la rutina", req: 1 },
+    { n: "icon", ty: "emoji", l: "Icono", opts: ["☀️", "🌙", "🧘", "🏃", "🛏️", "🦷", "☕", "📿", "📚", "🚿"] },
+    { n: "when", ty: "select", l: "Momento", opts: [["manana", "Mañana"], ["noche", "Noche"], ["otra", "Otro momento"]] },
+    { n: "reminder", ty: "time", l: "Recordatorio" },
+    { n: "steps", ty: "steps", l: "Pasos en orden", withMin: true }] },
+  expenses: { n: "Nuevo gasto", e: "Editar gasto", d: { cat: "super" }, f: [
+    { n: "note", ty: "title", ph: "Concepto (opcional)" },
+    { n: "amount", ty: "number", l: "Importe (€)", req: 1 },
+    { n: "cat", ty: "select", l: "Categoría", opts: Object.entries(ECATS).map(([k, v]) => [k, v[0] + " " + v[1]]) },
+    { n: "date", ty: "date", l: "Fecha", req: 1 }] },
+  maint: { n: "Nuevo mantenimiento", e: "Editar mantenimiento", d: { cat: "casa", every: 3, unit: "meses" }, f: [
+    { n: "title", ty: "title", ph: "Ej.: Cambiar el filtro del agua", req: 1 },
+    { n: "cat", ty: "select", l: "Tipo", opts: Object.entries(MCATS).map(([k, v]) => [k, v[0] + " " + v[1]]) },
+    { n: "every", ty: "int", l: "Cada", ph: "1" },
+    { n: "unit", ty: "select", l: "Unidad", opts: Object.entries(MUNITS).map(([k, v]) => [k, cap(v[1])]) },
+    { n: "last", ty: "date", l: "Última vez", req: 1 },
+    { n: "notes", ty: "area", ph: "Notas (modelo del filtro, taller…)" }] },
   tasks: { n: "Nueva tarea", e: "Editar tarea", d: { area: "Personal", done: false }, f: [
     { n: "title", ty: "title", ph: "¿Qué tienes que hacer?", req: 1 },
     { n: "due", ty: "date", l: "Fecha" },
@@ -1017,8 +1448,9 @@ const SCHEMA = {
     { n: "title", ty: "title", ph: "Tu objetivo", req: 1 },
     { n: "horizon", ty: "select", l: "Plazo", opts: [["semana", "Esta semana"], ["mes", "Este mes"], ["año", "Este año"]] },
     { n: "area", ty: "select", l: "Área", opts: AREAS },
-    { n: "progress", ty: "range", l: "Progreso", min: 0, max: 100, step: 5, unit: "%" },
+    { n: "progress", ty: "range", l: "Progreso (si no tiene pasos)", min: 0, max: 100, step: 5, unit: "%" },
     { n: "deadline", ty: "date", l: "Fecha límite" },
+    { n: "steps", ty: "steps", l: "Pasos (el progreso se calcula solo)" },
     { n: "notes", ty: "area", ph: "¿Cómo lo vas a conseguir?" }] },
   deadlines: { n: "Nueva fecha", e: "Editar fecha", d: { cat: "doc", remind: "30" }, f: [
     { n: "title", ty: "title", ph: "Ej.: Renovar DNI, ITV, seguro…", req: 1 },
@@ -1047,6 +1479,13 @@ function fieldHTML(f, v) {
   const opt = o => Array.isArray(o) ? o : [o, o];
   switch (f.ty) {
     case "title": return `<div class="row"><input class="in-title" name="${f.n}" value="${esc(v ?? "")}" placeholder="${f.ph}"></div>`;
+    case "text": return `<label class="row"><span class="fl">${f.l}</span><input class="in-r" name="${f.n}" value="${esc(v ?? "")}" placeholder="${esc(f.ph || "")}" autocomplete="off"></label>`;
+    case "int": return `<label class="row"><span class="fl">${f.l}</span><input class="in-r" type="number" inputmode="numeric" step="1" min="0" name="${f.n}" value="${f.n === "target" ? (v > 1 ? v : "") : (v ?? "")}" placeholder="${esc(f.ph || "")}"></label>`;
+    case "steps": {
+      const row = (st = {}) => `<div class="steprow"><input name="${f.n}_t" value="${esc(st.t || "")}" placeholder="Paso" autocomplete="off"><input type="hidden" name="${f.n}_id" value="${esc(st.id || "")}"><input type="hidden" name="${f.n}_d" value="${st.done ? 1 : ""}">${f.withMin ? `<input name="${f.n}_m" type="number" inputmode="numeric" min="0" step="1" value="${st.min || ""}" placeholder="min" class="stepmin">` : ""}<button type="button" class="stepdel" onclick="this.parentNode.remove()" aria-label="Quitar">×</button></div>`;
+      return `<div class="row col"><span class="fl">${f.l}</span><div class="steps" data-tpl="${esc(row())}">${(v || []).map(row).join("")}</div>
+        <button type="button" class="mini" style="align-self:flex-start" onclick="const b=this.previousElementSibling;b.insertAdjacentHTML('beforeend',b.dataset.tpl);b.lastElementChild.querySelector('input').focus()">+ Añadir paso</button></div>`;
+    }
     case "date": case "time": return `<label class="row"><span class="fl">${f.l}</span><input class="in-r" type="${f.ty}" name="${f.n}" value="${esc(v ?? "")}"></label>`;
     case "number": return `<label class="row"><span class="fl">${f.l}</span><input class="in-r" type="number" inputmode="decimal" step="0.01" min="0" name="${f.n}" value="${v ?? ""}" placeholder="0,00"></label>`;
     case "select": return `<label class="row"><span class="fl">${f.l}</span><select class="in-r" name="${f.n}">${f.opts.map(o => { const [a, b] = opt(o); return `<option value="${esc(a)}" ${String(v) === String(a) ? "selected" : ""}>${esc(b)}</option>`; }).join("")}</select></label>`;
@@ -1063,6 +1502,11 @@ function collect(form, fields) {
   for (const f of fields) {
     if (f.ty === "days") o[f.n] = fd.getAll(f.n).map(Number);
     else if (f.ty === "range") o[f.n] = +fd.get(f.n) || 0;
+    else if (f.ty === "steps") {
+      const ts = fd.getAll(f.n + "_t"), ids = fd.getAll(f.n + "_id"), ds = fd.getAll(f.n + "_d"), ms = fd.getAll(f.n + "_m");
+      o[f.n] = ts.map((t, i) => ({ id: ids[i] || uid(), t: String(t).trim(), done: !!ds[i], ...(f.withMin ? { min: Math.max(0, parseInt(ms[i], 10) || 0) } : {}) })).filter(x => x.t);
+    }
+    else if (f.ty === "int") o[f.n] = Math.max(1, parseInt(fd.get(f.n), 10) || 1);
     else if (f.ty === "number") o[f.n] = parseFloat(String(fd.get(f.n) || "0").replace(",", ".")) || 0;
     else o[f.n] = String(fd.get(f.n) ?? "").trim();
   }
@@ -1070,8 +1514,8 @@ function collect(form, fields) {
 }
 function editItem(coll, id) {
   const sc = SCHEMA[coll], item = id ? S[coll].find(x => x.id === id) : null;
-  const v = { ...sc.d, ...(coll === "subs" && !item ? { start: ymd() } : {}), ...(item || {}) };
-  const main = sc.f.filter(f => f.ty !== "area"), notes = sc.f.filter(f => f.ty === "area");
+  const v = { ...sc.d, ...(!item ? { start: ymd(), date: ymd(), last: ymd() } : {}), ...(item || {}) };
+  const main = sc.f.filter(f => f.ty !== "area" && f.ty !== "steps"), notes = sc.f.filter(f => f.ty === "area" || f.ty === "steps");
   const titleF = main.filter(f => f.ty === "title"), rest = main.filter(f => f.ty !== "title");
   openSheet({
     title: item ? sc.e : sc.n, saveLabel: item ? "Guardar" : "Añadir",
@@ -1088,6 +1532,7 @@ function editItem(coll, id) {
     onDelete: item ? () => { removeItem(coll, item.id); rerender(); toast("Eliminado"); } : null,
   });
 }
+function updateQtyNow(h) { const q = $("#qtyNow"); if (q) q.textContent = qtyTxt(h, ymd()).replace(/&[^;]+;/g, ""); }
 function habitDetail(id) {
   const h = S.habits.find(x => x.id === id); if (!h) return;
   const col = COLORS[h.color] || COLORS.blue, t = today();
@@ -1096,13 +1541,27 @@ function habitDetail(id) {
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(start, i), k = ymd(d);
     if (d > t) { cells += `<div class="px x"></div>`; continue; }
-    cells += `<div class="px ${k === ymd(t) ? "t" : ""}" style="${h.log?.[k] ? `background:${col}` : !isSched(h, d) ? "opacity:.35" : ""}"></div>`;
+    cells += `<div class="px ${k === ymd(t) ? "t" : ""}" style="${hDone(h, k) ? `background:${col}` : !isSched(h, d) ? "opacity:.35" : ""}"></div>`;
   }
-  const r30 = habitRate(h, 30), total = Object.keys(h.log || {}).length;
+  const r30 = habitRate(h, 30), total = Object.keys(h.log || {}).filter(k => hDone(h, k)).length, y = t.getFullYear();
+  let yr = "";
+  for (let m = 0; m < 12; m++) {
+    yr += `<div class="m">${"EFMAMJJASOND"[m]}</div>`;
+    const dim = new Date(y, m + 1, 0).getDate();
+    for (let dd = 1; dd <= 31; dd++) {
+      if (dd > dim) { yr += `<div class="px x"></div>`; continue; }
+      const k = `${y}-${pad(m + 1)}-${pad(dd)}`, v = hVal(h, k), part = hTarget(h) > 1 ? Math.min(1, v / hTarget(h)) : (v ? 1 : 0);
+      yr += `<div class="px ${k === ymd(t) ? "t" : ""}" style="${part ? `background:color-mix(in srgb,${col} ${Math.round(25 + part * 75)}%,transparent)` : k > ymd(t) ? "opacity:.4" : ""}"></div>`;
+    }
+  }
+  const qtyCtl = hTarget(h) > 1 ? `<div class="group mt"><div class="row"><span class="fl">Hoy</span><b id="qtyNow" style="color:${col}">${qtyTxt(h, ymd(t))}</b>
+      <button type="button" class="mini" data-act="habitMinus" data-id="${h.id}" style="font-size:18px;padding:3px 14px">−</button><button type="button" class="mini" data-act="toggleHabit" data-id="${h.id}" style="font-size:18px;padding:3px 14px">+</button></div></div>` : "";
   openSheet({
     title: `${esc(h.icon)} ${esc(h.name)}`, noSave: true,
     html: `<div class="stats3"><div><b style="color:var(--orange)">🔥${streak(h)}</b><span>Racha actual</span></div><div><b>${bestStreak(h)}</b><span>Mejor racha</span></div><div><b>${r30 == null ? "—" : Math.round(r30 * 100) + "%"}</b><span>Últimos 30 días</span></div></div>
       <div class="group mt" style="padding:14px 16px"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--label2);font-weight:600"><span>ÚLTIMAS ${weeks} SEMANAS</span><span>${total} veces</span></div><div class="heat">${cells}</div></div>
+      ${qtyCtl}
+      <div class="group mt" style="padding:14px 16px"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--label2);font-weight:600"><span>TU AÑO ${y}</span><span>${Object.keys(h.log || {}).filter(k => k.startsWith(y + "-") && hDone(h, k)).length} días</span></div><div class="pix">${yr}</div></div>
       <div class="group mt"><button type="button" class="row tap" data-act="edit" data-coll="habits" data-id="${h.id}" style="color:var(--accent);justify-content:center">Editar hábito</button></div>`,
     onDelete: () => { removeItem("habits", h.id); rerender(); toast("Hábito eliminado"); }, deleteLabel: "Eliminar hábito", deleteMsg: "Se borrará el hábito y todo su historial.",
   });
@@ -1116,9 +1575,77 @@ const actions = {
   toggleHabit(el) {
     const h = S.habits.find(x => x.id === el.dataset.id); if (!h) return;
     const k = el.dataset.k || ymd(); h.log = h.log || {};
-    if (h.log[k]) delete h.log[k]; else { h.log[k] = 1; justId = h.id; haptic(); }
-    touch(h); save(); rerender();
-    const sc = habitsOn(today()); if (!el.dataset.k && sc.length && sc.every(x => x.log?.[ymd()])) toast("🎉 ¡Todos los hábitos de hoy hechos!");
+    const t = hTarget(h), was = hDone(h, k);
+    if (t > 1 && !el.dataset.k) h.log[k] = hVal(h, k) + 1;          // sumar 1
+    else if (t > 1) h.log[k] = was ? 0 : t;                           // punto de la semana: completo / vacío
+    else h.log[k] = was ? 0 : 1;
+    if (!h.log[k]) delete h.log[k];
+    if (!was && hDone(h, k)) { justId = h.id; haptic(); }
+    touch(h); save(); rerender(); updateQtyNow(h);
+    const sc = habitsOn(today()); if (!el.dataset.k && sc.length && sc.every(x => hDone(x, ymd()))) toast("🎉 ¡Todos los hábitos de hoy hechos!");
+  },
+  fStart() {
+    const [d, b] = FPRE[viewState.fpre ?? 0], link = $("#fLink")?.value ?? viewState.flink ?? "";
+    setF({ phase: "focus", dur: d, brk: b, end: now() + d * 60000, link, paused: false });
+    haptic(); schedulePushNow(); rerender();
+  },
+  fPause() { const f = getF(); if (f.phase === "idle") return; setF({ ...f, paused: true, left: f.end - now() }); schedulePushNow(); rerender(); },
+  fResume() { const f = getF(); if (!f.paused) return; setF({ ...f, paused: false, end: now() + f.left }); schedulePushNow(); rerender(); },
+  async fStop() {
+    const f = getF();
+    if (f.phase === "focus") {
+      const doneMin = Math.floor((f.dur * 60000 - (f.paused ? f.left : f.end - now())) / 60000);
+      if (!(await confirmAct(doneMin > 0 ? `Se apuntarán ${doneMin} min de concentración.` : "Aún no llevas ni un minuto.", "Terminar bloque"))) return;
+      if (doneMin > 0) { S.focusLog.push(touch({ id: uid(), c: now(), date: ymd(), min: doneMin, link: f.link || "" })); save(); }
+    }
+    setF({ phase: "idle" }); schedulePushNow(); rerender();
+  },
+  eMonth(el) { const [Y, M] = (viewState.emonth || ym()).split("-").map(Number); const d = new Date(Y, M - 1 + +el.dataset.n, 1); if (ym(d) > ym()) return; viewState.emonth = ym(d); rerender(); },
+  eCat(el) { viewState.ecat = el.dataset.c; $$(".echip[data-act=eCat]").forEach(b => b.classList.toggle("on", b === el)); },
+  maintDone(el) { const m = S.maint.find(x => x.id === el.dataset.id); if (!m) return; m.last = ymd(); touch(m); save(); haptic(); rerender(); toast(`✓ Hecho. Próxima: ${shortDate(nextMaint(m).date)}`); },
+  maintPreset(el) { const p = MAINT_PRESETS[+el.dataset.i]; if (!p) return; S.maint.push(touch({ id: uid(), c: now(), title: p[0], cat: p[1], every: p[2], unit: p[3], last: ymd(), notes: "" })); save(); rerender(); toast("Añadido ✓"); },
+  listNew() { promptSheet("Nueva lista", "Nombre: Casa, Piso, Familia…", "Crear", async name => { try { const d = await listApi("POST", { action: "create", name }); S.lists.push(touch({ id: uid(), c: now(), code: d.code, name })); viewState.listCode = d.code; save(); go("compra"); rerender(); toast("Lista creada ✓"); } catch (e) { toast("No se pudo crear: " + e.message); } }); },
+  listJoin() { promptSheet("Unirme a una lista", "CÓDIGO", "Unirme", async code => { code = code.toUpperCase(); if (S.lists.some(l => l.code === code)) { viewState.listCode = code; go("compra"); rerender(); return; } try { const d = await listApi("GET", null, "?code=" + encodeURIComponent(code)); listCache[code] = { ...d, t: now() }; S.lists.push(touch({ id: uid(), c: now(), code, name: d.name })); viewState.listCode = code; save(); go("compra"); rerender(); toast(`Te has unido a «${d.name}» ✓`); } catch (e) { toast("Código no encontrado"); } }, { code: true, note: "Pide el código de 6 letras a quien creó la lista." }); },
+  listPick(el) { viewState.listCode = el.dataset.c; loadList(el.dataset.c); rerender(); },
+  async listShare() {
+    const l = curList(); if (!l) return; const name = listCache[l.code]?.name || l.name;
+    const text = `Únete a mi lista de la compra «${name}» en LifeOS con el código ${l.code}: ${location.origin}/#compra`;
+    try { if (navigator.share) { await navigator.share({ title: "LifeOS", text }); return; } } catch (e) { if (e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(text); toast("Copiado. Pégalo en WhatsApp ✓"); } catch (e) { toast("Código: " + l.code); }
+  },
+  async listToggle(el) {
+    const l = curList(), c = listCache[l?.code]; const it = c?.items?.find(x => x.id === el.dataset.id); if (!it) return;
+    it.done = !it.done; it.u = now(); if (it.done) haptic(); updateListBox();
+    try { await listApi("POST", { action: "upsert", code: l.code, item: { id: it.id, text: it.text, done: it.done } }); } catch (e) { toast("Sin conexión"); }
+  },
+  async listClear() {
+    const l = curList(), c = listCache[l?.code]; const ids = (c?.items || []).filter(x => x.done).map(x => x.id); if (!ids.length) return;
+    c.items = c.items.filter(x => !x.done); rerender();
+    try { await listApi("POST", { action: "delete", code: l.code, ids }); } catch (e) { toast("Sin conexión"); loadList(l.code); }
+  },
+  async listLeave() {
+    const l = curList(); if (!l) return;
+    if (!(await confirmAct("Dejarás de ver esta lista en tus dispositivos. Los demás la seguirán teniendo.", "Salir de la lista"))) return;
+    removeItem("lists", l.id); viewState.listCode = S.lists[0]?.code; rerender();
+  },
+  planSlot: el => setSlot(el.dataset.id, el.dataset.slot),
+  rPreset: el => addPreset(el.dataset.k),
+  rStep(el) {
+    const r = S.routines.find(x => x.id === el.dataset.id); if (!r) return;
+    const i = +el.dataset.i, n = rDone(r); r.log = r.log || {};
+    if (i === n) { r.log[rKey()] = n + 1; haptic(); if (n + 1 === r.steps.length) toast("🎉 ¡Rutina completada!"); }
+    else if (i === n - 1) r.log[rKey()] = n - 1;
+    else { toast("Sigue el orden de los pasos"); return; }
+    const rt = getRT(); if (rt && rt.rid === r.id && rt.i === i) setRT(null);
+    touch(r); save(); rerender();
+  },
+  rPlay(el) { const r = S.routines.find(x => x.id === el.dataset.id); const st = r?.steps[+el.dataset.i]; if (!st) return; setRT({ rid: r.id, i: +el.dataset.i, end: now() + st.min * 60000 }); schedulePushNow(); rerender(); },
+  rStop() { setRT(null); schedulePushNow(); rerender(); },
+  rReset(el) { const r = S.routines.find(x => x.id === el.dataset.id); if (!r) return; r.log = r.log || {}; delete r.log[rKey()]; setRT(null); touch(r); save(); rerender(); },
+  habitMinus(el) {
+    const h = S.habits.find(x => x.id === el.dataset.id); if (!h) return;
+    const k = ymd(); h.log = h.log || {}; h.log[k] = Math.max(0, hVal(h, k) - 1); if (!h.log[k]) delete h.log[k];
+    touch(h); save(); rerender(); updateQtyNow(h);
   },
   toggleTask(el) {
     const x = S.tasks.find(t => t.id === el.dataset.id); if (!x) return;
@@ -1143,6 +1670,11 @@ const actions = {
     const n = el.dataset.s, i = +el.dataset.i;
     if (n === "theme") { S.settings.theme = ["auto", "light", "dark"][i]; touch(S.settings); save(); applyTheme(); }
     viewState[n] = i; rerender();
+  },
+  goalStep(el) {
+    const g = S.goals.find(x => x.id === el.dataset.g), st = g?.steps?.find(x => x.id === el.dataset.s); if (!st) return;
+    st.done = !st.done; touch(g); save(); if (st.done) haptic(); rerender();
+    if (gProg(g) === 100 && st.done) toast("🏆 ¡Objetivo cumplido!");
   },
   goalPlus(el) {
     const g = S.goals.find(x => x.id === el.dataset.id); if (!g) return;
@@ -1173,9 +1705,13 @@ const actions = {
     const t = now();
     for (const c of COLLS) { S[c].forEach(x => S.tomb[x.id] = t); S[c] = []; }
     for (const k of Object.keys(S.journal)) S.journal[k] = { u: t };
-    S.aiReview = null; save(); rerender(); toast("Datos borrados");
+    S.aiReview = null; S.aiMonth = null; save(); rerender(); toast("Datos borrados");
   },
   ai: () => aiReview(),
+  aiMonth: () => aiMonth(),
+  aiPropose: () => aiPropose(),
+  aiAdd: () => aiAdd(),
+  aiIdea(el) { const t = $("#aiGoal"); if (t) { t.value = el.textContent; viewState.aiGoal = t.value; } },
 };
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if (!el) return;
@@ -1185,6 +1721,18 @@ document.addEventListener("click", e => {
 document.addEventListener("submit", e => {
   const f = e.target.closest("[data-submit]"); if (!f) return;
   e.preventDefault();
+  if (f.dataset.submit === "quickExpense") {
+    const a = parseFloat(String(f.a.value).replace(",", ".")); if (!(a > 0)) { toast("Escribe el importe"); f.a.focus(); return; }
+    S.expenses.push(touch({ id: uid(), c: now(), amount: Math.round(a * 100) / 100, cat: viewState.ecat || "super", note: f.n.value.trim(), date: ymd() }));
+    save(); rerender(); haptic(); toast(`${money(a)} añadido ✓`); return;
+  }
+  if (f.dataset.submit === "listAdd") {
+    const v = f.t.value.trim(), l = curList(); if (!v || !l) return;
+    const it = { id: uid(), text: v.slice(0, 120), done: false, u: now() }, c = listCache[l.code] || (listCache[l.code] = { items: [] });
+    c.items = [...(c.items || []), it]; f.t.value = ""; updateListBox(); haptic();
+    listApi("POST", { action: "upsert", code: l.code, item: it }).catch(() => toast("Sin conexión"));
+    return;
+  }
   const v = f.t.value.trim(); if (!v) return;
   const due = f.dataset.submit === "quickTask" ? ymd() : "";
   S.tasks.push(touch({ id: uid(), c: now(), title: v, due, done: false, area: "Personal", notes: "" }));
@@ -1204,6 +1752,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", async e => {
   const el = e.target;
+  if (el.dataset.change === "flink") { viewState.flink = el.value; return; }
   if (el.dataset.change === "notif") {
     if (el.checked) {
       const ok = await ensurePerm(); S.settings.notif = ok;
@@ -1250,7 +1799,7 @@ function buildSchedule() {
     const g = nt[0] >= 6 && nt[0] < 14 ? "Buenos días" : nt[0] >= 14 && nt[0] < 21 ? "Buenas tardes" : "Buenas noches";
     add(base, `${g}, ${name} ☀️`, `Hoy: ${hs.length} ${hs.length === 1 ? "hábito" : "hábitos"} y ${pend} ${pend === 1 ? "tarea" : "tareas"}. ¡A por el día!`, "daily-" + k);
     for (const h of hs) {
-      if (!h.reminder || (i === 0 && h.log?.[k])) continue;
+      if (!h.reminder || (i === 0 && hDone(h, k))) continue;
       const [hh, mm] = h.reminder.split(":").map(Number);
       add(at(day, hh, mm || 0), `${h.icon} ${h.name}`, "Aún no lo has marcado hoy. ¡Que no se rompa la racha!", `h-${h.id}-${k}`);
     }
@@ -1272,8 +1821,21 @@ function buildSchedule() {
       while (daysBetween(day, r) < 2 && g2++ < 60) r = stepCycle(r, s.cycle);
       if (daysBetween(day, r) === 2) add(base + 180000, `💳 ${s.name}`, `Se renueva en 2 días: ${money(+s.price)}.`, `s-${s.id}-${ymd(r)}`);
     }
+    for (const r of S.routines) {
+      if (!r.reminder || !(r.steps || []).length || (i === 0 && rDone(r) >= r.steps.length)) continue;
+      const [hh, mm] = r.reminder.split(":").map(Number);
+      add(at(day, hh, mm || 0), `${r.icon || "✨"} ${r.name}`, `${r.steps.length} pasos: empieza por «${r.steps[0].t}».`, `r-${r.id}-${k}`);
+    }
+    for (const m of S.maint) {
+      const days = daysBetween(day, nextMaint(m).date);
+      if ([7, 1, 0].includes(days)) add(base + 240000, `${(MCATS[m.cat] || MCATS.otro)[0]} ${m.title}`, days === 0 ? "Toca hoy." : `Toca ${relDays(days).toLowerCase()}.`, `m-${m.id}-${days}-${k}`);
+    }
     if (day.getDay() === 0) add(at(day, 20, 0), "📊 Revisión semanal", "Mira cómo te ha ido la semana y elige tu foco para la próxima.", "rev-" + k);
   }
+  const f = getF();
+  if (f.phase === "focus" && !f.paused) { add(f.end, "🎯 Bloque terminado", `${f.dur} min de concentración. Ahora descansa ${f.brk} min.`, "focus-end"); add(f.end + f.brk * 60000, "☕ Descanso terminado", "¿Otro bloque?", "focus-brk"); }
+  if (f.phase === "break" && !f.paused) add(f.end, "☕ Descanso terminado", "¿Otro bloque?", "focus-brk");
+  const rt = getRT(); if (rt) { const r = S.routines.find(x => x.id === rt.rid); if (r) add(rt.end, `${r.icon || "⏱"} ${r.name}`, `${r.steps[rt.i]?.t || "Paso"} terminado. ¡Siguiente!`, "rt-" + r.id); }
   return out.sort((a, b) => a.at - b.at).slice(0, 400);
 }
 async function pushSubscribe() {
@@ -1307,6 +1869,7 @@ async function pushUnsubscribe() {
   } catch (e) {}
 }
 let pushT;
+function schedulePushNow() { if (S.settings.notif && pushActive()) { clearTimeout(pushT); pushSend(); } }
 function schedulePush() { if (!S.settings.notif || !pushActive()) return; clearTimeout(pushT); pushT = setTimeout(() => pushSend(), 4000); }
 
 function checkNotifs() {
@@ -1319,7 +1882,7 @@ function checkNotifs() {
     const hs = habitsOn(t).length, pend = S.tasks.filter(x => !x.done && x.due && x.due <= k).length, up = upcoming(1).length;
     fire("daily-" + k, `${greeting()}, ${S.settings.name || "Santi"} ☀️`, `Hoy: ${hs} hábitos y ${pend} ${pend === 1 ? "tarea" : "tareas"}${up ? ` · ${up} aviso${up > 1 ? "s" : ""} importante${up > 1 ? "s" : ""}` : ""}.`);
   }
-  for (const h of habitsOn(t)) if (h.reminder && hm >= h.reminder && !h.log?.[k]) fire(`h-${h.id}-${k}`, `${h.icon} ${h.name}`, "Aún no lo has marcado hoy. ¡Que no se rompa la racha!");
+  for (const h of habitsOn(t)) if (h.reminder && hm >= h.reminder && !hDone(h, k)) fire(`h-${h.id}-${k}`, `${h.icon} ${h.name}`, "Aún no lo has marcado hoy. ¡Que no se rompa la racha!");
   for (const d of S.deadlines) {
     const days = daysBetween(t, parseYmd(d.date)); if (days < -1) continue;
     const b = [0, 1, 7, +d.remind || 30].sort((x, y) => x - y).find(x => days <= x); if (b == null) continue;
@@ -1327,6 +1890,8 @@ function checkNotifs() {
   }
   for (const p of S.people) { if (!p.birthday) continue; const nb = nextBirthday(p); if (nb.days <= 1) fire(`b-${p.id}-${ymd(nb.date)}-${nb.days}`, nb.days ? `🎁 Mañana cumple ${p.name}` : `🎂 ¡Hoy cumple ${p.name}!`, p.ideas ? `Ideas: ${p.ideas.split("\n")[0]}` : "No olvides felicitarle."); }
   for (const s of S.subs) { const nr = nextRenewal(s); if (nr.days <= 2) fire(`s-${s.id}-${ymd(nr.date)}`, `💳 ${s.name}`, `Se renueva ${relDays(nr.days).toLowerCase()}: ${money(+s.price)}.`); }
+  for (const r of S.routines) if (r.reminder && hm >= r.reminder && (r.steps || []).length && rDone(r) < r.steps.length) fire(`r-${r.id}-${k}`, `${r.icon || "✨"} ${r.name}`, `${r.steps.length} pasos: empieza por «${r.steps[0].t}».`);
+  for (const m of S.maint) { const d = nextMaint(m).days; if (d <= 7 && hm >= (S.settings.notifTime || "09:00")) { const b = [0, 1, 7].find(x => d <= x); fire(`m-${m.id}-${m.last}-${b}`, `${(MCATS[m.cat] || MCATS.otro)[0]} ${m.title}`, d <= 0 ? "Toca hoy." : `Toca ${relDays(d).toLowerCase()}.`); } }
   if (t.getDay() === 0 && hm >= "20:00") fire("rev-" + k, "📊 Revisión semanal", "Mira cómo te ha ido la semana y elige tu foco para la próxima.");
   const lim = now() - 864e5 * 90; for (const [id, ts] of Object.entries(sent)) if (ts < lim) delete sent[id];
   localStorage.setItem(NKEY, JSON.stringify(sent));
@@ -1379,6 +1944,14 @@ async function syncNow(manual) {
 function scheduleSync() { if (!Cloud.user) return; clearTimeout(Cloud.timer); Cloud.timer = setTimeout(syncNow, 1500); }
 
 // ---------- IA (Puter) ----------
+async function aiAsk(prompt) {
+  if (!Cloud.ready) await cloudInit();
+  if (!window.puter) throw new Error("No se pudo cargar la IA");
+  const res = await puter.ai.chat(prompt);
+  let text = typeof res === "string" ? res : res?.message?.content ?? res?.text ?? String(res);
+  if (Array.isArray(text)) text = text.map(c => c.text || "").join("");
+  return String(text).trim();
+}
 async function aiReview() {
   const btn = $("#aiBtn"); if (btn) { btn.disabled = true; btn.innerHTML = `${icon("spark", 17)} Pensando…`; }
   if (!Cloud.ready) await cloudInit();
@@ -1388,7 +1961,9 @@ async function aiReview() {
     puntuacion: w.score, habitos_cumplidos_pct: w.hab == null ? null : Math.round(w.hab * 100),
     habitos: S.habits.map(h => ({ nombre: h.name, cumplimiento_pct: habitRate(h, 7) == null ? null : Math.round(habitRate(h, 7) * 100), racha: streak(h) })),
     tareas_completadas: w.tasksDone, tareas_atrasadas: w.overdue, animo_medio_1a5: w.mood && +w.mood.toFixed(1), sueno_medio_h: w.sleep && +w.sleep.toFixed(1),
-    energia_media_1a5: w.energy && +w.energy.toFixed(1), objetivos: S.goals.map(g => ({ titulo: g.title, plazo: g.horizon, progreso_pct: g.progress || 0 })),
+    energia_media_1a5: w.energy && +w.energy.toFixed(1), objetivos: S.goals.map(g => ({ titulo: g.title, plazo: g.horizon, progreso_pct: gProg(g) })),
+    minutos_concentracion: S.focusLog.filter(x => (x.c || 0) >= +addDays(today(), -6)).reduce((a, x) => a + (+x.min || 0), 0),
+    gratitud: weekGratitude().map(x => x[1]).slice(0, 10),
     vencimientos_proximos: upcoming(30).map(u => `${u.t} (${relDays(u.days)})`), gasto_suscripciones_mes_eur: +w.subsM.toFixed(2), dias_con_diario: w.journalDays,
   };
   const prompt = `Eres el asistente de LifeOS, una app para llevar el control de la vida. Escribe en español de España, en tono cercano, positivo y directo, una revisión semanal para ${S.settings.name || "Santi"} de máximo 160 palabras con tres apartados en negrita: **Lo que ha ido bien**, **A mejorar** y **Tu foco para la próxima semana** (una sola acción concreta). Usa solo estos datos de los últimos 7 días, sin inventar nada: ${JSON.stringify(data)}`;
@@ -1399,6 +1974,107 @@ async function aiReview() {
     S.aiReview = { text: String(text).trim(), u: now() }; save(); toast("Análisis listo ✨");
   } catch (e) { console.error(e); toast("La IA no ha respondido. Inténtalo de nuevo."); }
   rerender();
+}
+
+
+// ---------- resumen mensual ----------
+function monthStats() {
+  const t = today(), days = [...Array(30)].map((_, i) => addDays(t, -i)), keys = days.map(ymd), from = +addDays(t, -29);
+  let sch = 0, dn = 0; S.habits.forEach(h => days.forEach(d => { if (isSched(h, d) && d >= startOfDay(new Date(h.c || 0))) { sch++; if (hDone(h, ymd(d))) dn++; } }));
+  const js = keys.map(k => S.journal[k]).filter(Boolean);
+  const exp = monthExp(ym()), expTot = exp.reduce((a, x) => a + (+x.amount || 0), 0);
+  const cats = Object.keys(ECATS).map(c => [c, exp.filter(x => x.cat === c).reduce((a, x) => a + (+x.amount || 0), 0)]).sort((a, b) => b[1] - a[1]);
+  const best = keys.map(k => [k, S.journal[k]]).filter(([k, j]) => j && j.text && j.mood >= 4).slice(0, 6);
+  return {
+    hab: sch ? dn / sch : null, tasksDone: S.tasks.filter(x => x.done && (x.doneAt || 0) >= from).length,
+    mood: avg(js.map(j => j.mood).filter(Boolean)), sleep: avg(js.map(j => j.sleep).filter(v => v > 0)),
+    focus: S.focusLog.filter(x => (x.c || 0) >= from).reduce((a, x) => a + (+x.min || 0), 0),
+    expTot, topCat: cats[0] && cats[0][1] > 0 ? cats[0] : null, goalsDone: S.goals.filter(g => gProg(g) >= 100).length,
+    routines: S.routines.map(r => ({ r, n: keys.filter(k => (+(r.log || {})[k] || 0) >= (r.steps || []).length && (r.steps || []).length).length })),
+    best, journalDays: js.filter(j => j.mood || j.text).length,
+  };
+}
+function vMonth() {
+  const m = monthStats(), ai = S.aiMonth, pc = v => v == null ? "—" : Math.round(v * 100) + "<small>%</small>";
+  return `<div class="grid2" style="margin-top:14px">
+      <div class="stat"><div class="k">✅ Hábitos</div><div class="v">${pc(m.hab)}</div></div>
+      <div class="stat"><div class="k">☑️ Tareas hechas</div><div class="v">${m.tasksDone}</div></div>
+      <div class="stat"><div class="k">${m.mood ? MOODS[Math.round(m.mood)].e : "🙂"} Ánimo medio</div><div class="v">${m.mood ? m.mood.toFixed(1) + "<small>/5</small>" : "—"}</div></div>
+      <div class="stat"><div class="k">😴 Sueño medio</div><div class="v">${m.sleep ? m.sleep.toFixed(1) + "<small> h</small>" : "—"}</div></div>
+      <div class="stat"><div class="k">⏱ Concentración</div><div class="v" style="font-size:22px">${fmtMin(m.focus)}</div></div>
+      <div class="stat"><div class="k">💶 Gastos del mes</div><div class="v" style="font-size:22px">${money(m.expTot)}</div>${m.topCat ? `<div style="font-size:12px;color:var(--label2)">Sobre todo en ${ECATS[m.topCat[0]][1].toLowerCase()}</div>` : ""}</div>
+    </div>
+    ${m.routines.length ? `<div class="sec"><h2>Rutinas</h2></div><div class="group">${m.routines.map(({ r, n }) => `<div class="row"><div class="bubble" style="--c:var(--green)">${esc(r.icon || "✨")}</div><div class="grow"><div class="t">${esc(r.name)}</div></div><span class="badge ${n >= 20 ? "green" : ""}">${n} de 30 días</span></div>`).join("")}</div>` : ""}
+    ${m.best.length ? `<div class="sec"><h2>✨ Tus mejores momentos</h2></div><div class="group">${m.best.map(([k, j]) => `<div class="row tap" data-act="jSet" data-k="${k}"><div class="bubble" style="--c:${MOODS[j.mood].c}">${MOODS[j.mood].e}</div><div class="grow"><div class="s" style="margin:0">${cap(fmt(parseYmd(k), { weekday: "long", day: "numeric", month: "long" }))}</div><div class="t" style="font-size:15px">${esc(j.text)}</div></div></div>`).join("")}</div>` : ""}
+    <div class="sec"><h2>Resumen del mes con IA</h2></div>
+    <div class="card">
+      ${ai ? `<div style="font-size:13px;color:var(--label2)">Generado el ${fmt(new Date(ai.u), { day: "numeric", month: "long" })}</div><div class="ai-text">${mdLite(ai.text)}</div>` : `<div style="color:var(--label2);font-size:15px;line-height:1.4">La IA repasa tus últimos 30 días, recuerda tus mejores momentos del diario y te propone un objetivo para el mes que viene.</div>`}
+      <button class="pill" id="aiMBtn" data-act="aiMonth">${icon("spark", 17)} ${ai ? "Generar de nuevo" : "Generar resumen"}</button>
+    </div>`;
+}
+async function aiMonth() {
+  const btn = $("#aiMBtn"); if (btn) { btn.disabled = true; btn.innerHTML = `${icon("spark", 17)} Pensando…`; }
+  const m = monthStats();
+  const data = { habitos_pct: m.hab == null ? null : Math.round(m.hab * 100), tareas_hechas: m.tasksDone, animo_medio: m.mood && +m.mood.toFixed(1), sueno_medio_h: m.sleep && +m.sleep.toFixed(1),
+    minutos_concentracion: m.focus, gasto_mes_eur: +m.expTot.toFixed(2), categoria_mas_gasto: m.topCat ? ECATS[m.topCat[0]][1] : null, objetivos_cumplidos: m.goalsDone,
+    objetivos: S.goals.map(g => ({ titulo: g.title, progreso_pct: gProg(g) })), rutinas_completadas: m.routines.map(x => ({ rutina: x.r.name, dias: x.n })),
+    mejores_momentos_diario: m.best.map(([k, j]) => `${k}: ${j.text}`), dias_con_diario: m.journalDays };
+  const prompt = `Eres el asistente de LifeOS. Escribe en español de España, cercano y motivador, el resumen del último mes de ${S.settings.name || "Santi"} (máximo 200 palabras) con estos apartados en negrita: **Tu mes en una frase**, **Lo mejor**, **Tus mejores momentos** (cita brevemente 1 o 2 del diario si los hay), **Para el mes que viene** (un objetivo concreto). Usa solo estos datos, sin inventar nada: ${JSON.stringify(data)}`;
+  try { S.aiMonth = { text: await aiAsk(prompt), u: now() }; save(); toast("Resumen listo ✨"); } catch (e) { console.error(e); toast("La IA no ha respondido. Inténtalo de nuevo."); }
+  rerender();
+}
+
+// ---------- asistente que crea cosas ----------
+function vAsistente() {
+  const p = viewState.aiProp, busy = viewState.aiBusy;
+  const item = (type, i, title, sub) => `<label class="row tap"><input type="checkbox" class="aich" data-t="${type}" data-i="${i}" checked><div class="grow"><div class="t">${title}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div></label>`;
+  let res = "";
+  if (p) {
+    const H = p.habits || [], G = p.goals || [], T = p.tasks || [];
+    res = `${p.intro ? `<div class="card" style="margin-top:16px;font-size:16px;line-height:1.45">${mdLite(p.intro)}</div>` : ""}
+      ${H.length ? `<div class="sec-s">Hábitos</div><div class="group">${H.map((h, i) => item("habits", i, `${esc(h.icon || "✨")} ${esc(h.name)}`, [h.target > 1 ? `${h.target} ${esc(h.unit || "")}/día` : "", h.days && h.days.length < 7 ? h.days.map(d => WD[d]).join(" ") : "Todos los días"].filter(Boolean).join(" · "))).join("")}</div>` : ""}
+      ${G.length ? `<div class="sec-s">Objetivos</div><div class="group">${G.map((g, i) => item("goals", i, `🎯 ${esc(g.title)}`, `${{ semana: "Esta semana", mes: "Este mes", "año": "Este año" }[g.horizon] || "Este mes"}${g.steps?.length ? " · " + g.steps.length + " pasos: " + g.steps.map(esc).join(", ") : ""}`)).join("")}</div>` : ""}
+      ${T.length ? `<div class="sec-s">Tareas</div><div class="group">${T.map((t, i) => item("tasks", i, `☑️ ${esc(t.title)}`, t.in_days != null ? relDays(+t.in_days) : "")).join("")}</div>` : ""}
+      <div style="text-align:center"><button class="pill" data-act="aiAdd">${icon("plus", 16, 2.4)} Añadir lo seleccionado</button></div>`;
+  }
+  return `<div class="card" style="margin-top:16px">
+      <div style="font-weight:600;margin-bottom:8px">¿Qué quieres conseguir?</div>
+      <textarea class="jt" id="aiGoal" placeholder="Ej.: quiero leer más, dormir mejor y ahorrar 50 € al mes">${esc(viewState.aiGoal || "")}</textarea>
+      <div class="echips">${["Quiero leer más y dormir mejor", "Quiero ahorrar 50 € al mes", "Quiero aprobar mis exámenes de enero", "Quiero estar más en forma", "Quiero rezar cada día"].map(x => `<button class="echip" data-act="aiIdea">${x}</button>`).join("")}</div>
+      <button class="pill" data-act="aiPropose" ${busy ? "disabled" : ""} style="width:100%;justify-content:center;margin-top:12px">${icon("spark", 17)} ${busy ? "Pensando…" : "Proponer un plan"}</button>
+      <p class="note" style="padding:10px 0 0">La IA de Puter te propone hábitos, objetivos y tareas. Tú eliges qué añadir.</p>
+    </div>${res}`;
+}
+async function aiPropose() {
+  const goal = ($("#aiGoal")?.value || "").trim(); viewState.aiGoal = goal;
+  if (!goal) { toast("Escribe qué quieres conseguir"); return; }
+  viewState.aiBusy = true; rerender();
+  const existing = { habitos: S.habits.map(h => h.name), objetivos: S.goals.map(g => g.title) };
+  const prompt = `Eres el asistente de LifeOS, una app de hábitos, objetivos y tareas. ${S.settings.name || "Santi"} dice: "${goal.replace(/"/g, "'")}".
+Propón un plan realista y concreto. Ya tiene: ${JSON.stringify(existing)} (no los repitas). Responde SOLO con un JSON válido, sin texto antes ni después, con esta forma:
+{"intro":"1-2 frases en español de España, cercanas","habits":[{"name":"","icon":"un emoji","target":1,"unit":"","days":[0,1,2,3,4,5,6]}],"goals":[{"title":"","horizon":"semana|mes|año","area":"Personal|Salud|Dinero|Estudio|Fe|Relaciones|Trabajo","steps":["paso 1","paso 2"]}],"tasks":[{"title":"","in_days":0}]}
+Reglas: como máximo 4 hábitos, 2 objetivos y 4 tareas; target>1 solo si el hábito se cuenta (vasos, páginas, minutos) y entonces pon unit; days usa 0=domingo…6=sábado; in_days es dentro de cuántos días hacer la tarea.`;
+  try {
+    const txt = await aiAsk(prompt), a = txt.indexOf("{"), b = txt.lastIndexOf("}");
+    const j = JSON.parse(txt.slice(a, b + 1));
+    viewState.aiProp = { intro: String(j.intro || ""), habits: (j.habits || []).slice(0, 6), goals: (j.goals || []).slice(0, 4), tasks: (j.tasks || []).slice(0, 6) };
+  } catch (e) { console.error(e); toast("La IA no ha respondido bien. Inténtalo de nuevo."); }
+  viewState.aiBusy = false; rerender();
+}
+function aiAdd() {
+  const p = viewState.aiProp; if (!p) return;
+  const sel = $$(".aich").filter(c => c.checked).map(c => [c.dataset.t, +c.dataset.i]); let n = 0;
+  for (const [t, i] of sel) {
+    const x = p[t][i]; if (!x) continue;
+    if (t === "habits") S.habits.push(touch({ id: uid(), c: now(), name: String(x.name || "Hábito").slice(0, 60), icon: String(x.icon || "✨").slice(0, 8), color: Object.keys(COLORS)[S.habits.length % 9],
+      target: Math.max(1, parseInt(x.target, 10) || 1), unit: String(x.unit || "").slice(0, 20), days: Array.isArray(x.days) && x.days.length ? x.days.map(Number).filter(d => d >= 0 && d <= 6) : [0, 1, 2, 3, 4, 5, 6], reminder: "", log: {} }));
+    if (t === "goals") S.goals.push(touch({ id: uid(), c: now(), title: String(x.title || "Objetivo").slice(0, 80), horizon: ["semana", "mes", "año"].includes(x.horizon) ? x.horizon : "mes", area: AREAS.includes(x.area) ? x.area : "Personal",
+      progress: 0, steps: (x.steps || []).slice(0, 10).map(st => ({ id: uid(), t: String(st).slice(0, 80), done: false })), notes: "" }));
+    if (t === "tasks") S.tasks.push(touch({ id: uid(), c: now(), title: String(x.title || "Tarea").slice(0, 100), due: x.in_days != null ? ymd(addDays(today(), Math.max(0, +x.in_days || 0))) : "", done: false, area: "Personal", notes: "" }));
+    n++;
+  }
+  if (!n) { toast("No has seleccionado nada"); return; }
+  save(); viewState.aiProp = null; rerender(); toast(`${n} ${n === 1 ? "elemento añadido" : "elementos añadidos"} ✓`);
 }
 
 // ---------- tema ----------
@@ -1428,6 +2104,7 @@ let lastDay = ymd();
 setInterval(() => { checkNotifs(); if (ymd() !== lastDay) { lastDay = ymd(); viewState.jDay = lastDay; rerender(); } }, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { checkNotifs(); syncNow(); if (pushActive()) pushSend(); if (ymd() !== lastDay) { lastDay = ymd(); viewState.jDay = lastDay; rerender(); } } });
 setInterval(() => { if (Cloud.user && !document.hidden) syncNow(); }, 60000);
+setInterval(() => { if (current === "compra" && !document.hidden && viewState.listCode) loadList(viewState.listCode, true); }, 8000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").then(async () => {
   if (S.settings.notif && "Notification" in window && Notification.permission === "granted") { if (pushActive()) pushSend(); else await pushSubscribe(); }
   checkNotifs();
