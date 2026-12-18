@@ -1,32 +1,48 @@
-// LifeOS · utilidades del servidor de notificaciones · By Cuperttino
+// LifeOS · utilidades del servidor de notificaciones (Neon Postgres) · By Cuperttino
 import webpush from "web-push";
-import { Redis } from "@upstash/redis";
+import { neon } from "@neondatabase/serverless";
 
-export const SET = "lifeos:subs";
-export const key = id => `lifeos:sub:${id}`;
+let _sql = null, _ready = null;
 
-export function redis() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) throw new Error("Falta configurar la base de datos (Upstash Redis)");
-  return new Redis({ url, token });
+export function db() {
+  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.STORAGE_DATABASE_URL;
+  if (!url) throw new Error("Falta conectar la base de datos (Neon)");
+  if (!_sql) _sql = neon(url);
+  return _sql;
 }
 
-// Claves VAPID: de las variables de entorno o, si no existen, se generan una vez y se guardan en Redis
-export async function vapid(db) {
+// Crea las tablas la primera vez
+export async function ready() {
+  const sql = db();
+  if (!_ready) _ready = (async () => {
+    await sql`create table if not exists lifeos_devices (
+      id text primary key,
+      subscription jsonb not null,
+      schedule jsonb not null default '[]'::jsonb,
+      next_at bigint,
+      updated bigint not null)`;
+    await sql`create index if not exists lifeos_devices_next on lifeos_devices (next_at)`;
+    await sql`create table if not exists lifeos_kv (k text primary key, v jsonb not null)`;
+  })().catch(e => { _ready = null; throw e; });
+  await _ready;
+  return sql;
+}
+
+// Claves VAPID: de las variables de entorno o, si no existen, se generan una vez y se guardan en la base de datos
+export async function vapid(sql) {
   if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY)
     return { publicKey: process.env.VAPID_PUBLIC_KEY, privateKey: process.env.VAPID_PRIVATE_KEY };
-  let k = await db.get("lifeos:vapid");
-  if (!k || !k.publicKey) {
+  let rows = await sql`select v from lifeos_kv where k = 'vapid'`;
+  if (!rows.length) {
     const gen = webpush.generateVAPIDKeys();
-    const ok = await db.set("lifeos:vapid", gen, { nx: true });
-    k = ok ? gen : await db.get("lifeos:vapid");
+    await sql`insert into lifeos_kv (k, v) values ('vapid', ${JSON.stringify(gen)}::jsonb) on conflict (k) do nothing`;
+    rows = await sql`select v from lifeos_kv where k = 'vapid'`;
   }
-  return k;
+  return rows[0].v;
 }
 
-export async function push(db) {
-  const k = await vapid(db);
+export async function push(sql) {
+  const k = await vapid(sql);
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:lifeos@cuperttino.dev", k.publicKey, k.privateKey);
   return webpush;
 }

@@ -8,8 +8,8 @@ El control de tu vida en un solo sitio: hábitos, tareas, diario, objetivos, fec
 
 ## Notificaciones (Vercel)
 
-- `api/push.js` guarda la suscripción y el calendario de avisos de cada dispositivo (Upstash Redis).
-- `api/cron.js` envía los avisos que tocan. Lo llama un cron cada pocos minutos.
-- Solo necesita la base de datos Upstash Redis conectada al proyecto (`KV_REST_API_URL`, `KV_REST_API_TOKEN`). Las claves VAPID se generan solas la primera vez y se guardan en Redis.
+- `api/push.js` guarda la suscripción y el calendario de avisos de cada dispositivo (Neon Postgres, plan Free).
+- `api/cron.js` envía los avisos que tocan. Lo llama GitHub Actions cada 15 minutos (y Vercel Cron una vez al día de respaldo).
+- Solo necesita la base de datos Neon conectada al proyecto (`DATABASE_URL`). Las tablas y las claves VAPID se crean solas la primera vez.
 
 By Cuperttino

@@ -5,7 +5,7 @@
   "description": "LifeOS — el control de tu vida en un solo sitio. By Cuperttino",
   "type": "module",
   "dependencies": {
-    "@upstash/redis": "1.41.1",
+    "@neondatabase/serverless": "1.2.2",
     "web-push": "3.6.7"
   }
 }

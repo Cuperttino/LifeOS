@@ -1279,9 +1279,10 @@ async function pushSubscribe() {
     const { publicKey } = await r.json(); if (!publicKey) return false;
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
+    if (sub && localStorage.getItem("lifeos:pushkey") !== publicKey) { await sub.unsubscribe(); sub = null; }
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(publicKey) });
     const ok = await pushSend(sub);
-    if (ok) localStorage.setItem(PKEY, "1");
+    if (ok) { localStorage.setItem(PKEY, "1"); localStorage.setItem("lifeos:pushkey", publicKey); }
     return ok;
   } catch (e) { console.warn("push", e); return false; }
 }
