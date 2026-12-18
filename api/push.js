@@ -1,0 +1,42 @@
+// LifeOS · registro de dispositivos y calendario de avisos
+// GET    → clave pública VAPID
+// POST   { id, subscription, schedule:[{at,title,body,tag}] } → guarda/actualiza
+// DELETE { id } → elimina el dispositivo
+import { redis, body, key, SET } from "./_lib.js";
+
+const MAX = 400;
+
+export default async function handler(req, res) {
+  res.setHeader("Cache-Control", "no-store");
+  try {
+    if (req.method === "GET") {
+      return res.status(200).json({ publicKey: process.env.VAPID_PUBLIC_KEY || null });
+    }
+    const b = await body(req);
+    const id = String(b.id || "");
+    if (!/^[a-z0-9-]{8,64}$/i.test(id)) return res.status(400).json({ error: "id no válido" });
+    const db = redis();
+
+    if (req.method === "DELETE") {
+      await db.del(key(id)); await db.srem(SET, id);
+      return res.status(200).json({ ok: true });
+    }
+    if (req.method === "POST") {
+      const sub = b.subscription;
+      if (!sub || typeof sub.endpoint !== "string" || !sub.keys) return res.status(400).json({ error: "suscripción no válida" });
+      const now = Date.now();
+      const schedule = (Array.isArray(b.schedule) ? b.schedule : [])
+        .filter(x => x && Number.isFinite(x.at) && x.at > now - 36e5 && x.at < now + 32 * 864e5)
+        .slice(0, MAX)
+        .map(x => ({ at: Math.round(x.at), title: String(x.title || "LifeOS").slice(0, 120), body: String(x.body || "").slice(0, 300), tag: String(x.tag || "").slice(0, 120) }));
+      await db.set(key(id), { subscription: sub, schedule, updated: now });
+      await db.sadd(SET, id);
+      return res.status(200).json({ ok: true, scheduled: schedule.length });
+    }
+    res.setHeader("Allow", "GET, POST, DELETE");
+    return res.status(405).json({ error: "Método no permitido" });
+  } catch (e) {
+    console.error(e);
+    return res.status(500).json({ error: e.message });
+  }
+}
