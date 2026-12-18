@@ -1,5 +1,5 @@
 // LifeOS · Service Worker (offline + notificaciones) · By Cuperttino
-const CACHE = "lifeos-v3";
+const CACHE = "lifeos-v4";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
