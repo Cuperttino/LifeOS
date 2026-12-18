@@ -34,24 +34,24 @@
   --label:#fff;--label2:rgba(235,235,245,.6);--label3:rgba(235,235,245,.3);--sep:rgba(84,84,88,.55);
   --accent:#0a84ff;--red:#ff453a;--orange:#ff9f0a;--yellow:#ffd60a;--green:#30d158;--mint:#63e6e2;
   --teal:#40c8e0;--blue:#0a84ff;--indigo:#5e5ce6;--purple:#bf5af2;--pink:#ff375f;
-  --bar:rgba(0,0,0,.8);--bar-solid:#000;--side:rgba(28,28,30,.85);
+  --bar:rgba(18,18,20,.78);--bar-solid:#121214;--side:rgba(28,28,30,.85);
   --sheet-bg:#1c1c1e;--sheet-card:#2c2c2e;
   --r1:#fa114f;--r2:#a6ff00;--r3:#00e5ff;
   --shadow:none;color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bar-solid)}
-html,body{margin:0;height:100%;color:var(--label);font-family:var(--font);
-  -webkit-font-smoothing:antialiased;font-size:17px;letter-spacing:-.41px;overflow:hidden}
+html,body{margin:0;background:var(--bg);color:var(--label);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;font-size:17px;letter-spacing:-.41px}
+body{min-height:100dvh;overflow-x:hidden}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}
 input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 svg.i{display:block;flex:none}
-.app{display:flex;height:100dvh;height:100vh;height:100dvh}
+.app{display:flex;min-height:100dvh}
 
 /* ---------- Sidebar (macOS) ---------- */
 .sidebar{display:none}
 @media (min-width:900px){
-  .sidebar{display:flex;flex-direction:column;width:260px;flex:none;background:var(--side);
+  .sidebar{display:flex;flex-direction:column;width:260px;flex:none;position:sticky;top:0;height:100dvh;background:var(--side);
     backdrop-filter:saturate(180%) blur(30px);-webkit-backdrop-filter:saturate(180%) blur(30px);
     border-right:.5px solid var(--sep);padding:18px 10px;overflow-y:auto}
   .tabbar{display:none!important}
@@ -72,7 +72,7 @@ svg.i{display:block;flex:none}
 .side-item .sq{width:24px;height:24px;border-radius:6px}
 
 /* ---------- Main / nav ---------- */
-#main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;position:relative}
+#main{flex:1;min-width:0;position:relative}
 .nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:center;
   height:calc(48px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);
   border-bottom:.5px solid transparent;transition:background .3s,border-color .3s,backdrop-filter .3s}
@@ -271,7 +271,6 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(5,1fr);
   padding:6px 4px calc(4px + env(safe-area-inset-bottom));background:var(--bar);border-top:.5px solid var(--sep);
   backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-.tabbar::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:var(--bar-solid)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:500;color:var(--gray);padding:2px 0;
   letter-spacing:.1px;transition:color .2s}
 .tab svg{transition:transform .3s var(--spring)}
@@ -358,7 +357,7 @@ select.in-r{-webkit-appearance:none;appearance:none;text-align-last:right;cursor
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body style="background:var(--bg)">
+<body>
 <div class="app">
   <aside class="sidebar" id="sidebar"></aside>
   <main id="main"></main>
@@ -920,7 +919,7 @@ function vMas() {
 
 // ---------- render ----------
 function render(anim = true) {
-  const V = VIEWS[current], main = $("#main"), st = main.scrollTop, mobile = innerWidth < 900;
+  const V = VIEWS[current], main = $("#main"), st = window.scrollY, mobile = innerWidth < 900;
   const back = mobile && V.more ? `<button class="nav-back" data-act="go" data-v="mas">${icon("chevL", 24, 2.4)}Más</button>` : "";
   const add = V.add ? `<button class="nav-btn" data-act="edit" data-coll="${V.add}" aria-label="Añadir">${icon("plus", 20, 2.4)}</button>` : "";
   const sync = current === "hoy" ? `<button class="sync ${Cloud.user ? Cloud.status : ""}" id="syncBadge" data-act="go" data-v="ajustes" aria-label="Sincronización">${icon("cloud", 19, 2)}</button>` : "";
@@ -929,8 +928,8 @@ function render(anim = true) {
     : `<h1 class="large">${V.t}</h1>`;
   main.innerHTML = `<header class="nav" id="nav"><div class="nav-l">${back}</div><div class="nav-title">${V.t}</div><div class="nav-r">${sync}${add}</div></header>
     <div class="page${anim ? " enter" : ""}"><div class="head" id="head">${title}</div>${V.r()}<div class="foot">LifeOS · By Cuperttino</div></div>`;
-  if (anim) { main.scrollTop = 0; $$(".page > *", main).forEach((el, i) => el.style.setProperty("--d", Math.min(i, 12))); }
-  else main.scrollTop = st;
+  if (anim) { window.scrollTo(0, 0); $$(".page > *", main).forEach((el, i) => el.style.setProperty("--d", Math.min(i, 12))); }
+  else window.scrollTo(0, st);
   onScroll(); afterRender(); justId = null;
   $$(".side-item").forEach(a => a.classList.toggle("active", a.dataset.v === current));
   $$(".tab").forEach(a => a.classList.toggle("active", a.dataset.v === current || (a.dataset.v === "mas" && !!V.more)));
@@ -938,8 +937,8 @@ function render(anim = true) {
   document.title = current === "hoy" ? "LifeOS" : `${V.t} · LifeOS`;
 }
 const rerender = () => render(false);
-function onScroll() { const n = $("#nav"), h = $("#head"); if (n && h) n.classList.toggle("scrolled", $("#main").scrollTop > h.offsetTop + h.offsetHeight - 50); }
-function go(v) { if (!VIEWS[v]) v = "hoy"; if (v === current) { $("#main").scrollTo({ top: 0, behavior: "smooth" }); return; } location.hash = v; }
+function onScroll() { const n = $("#nav"), h = $("#head"); if (n && h) n.classList.toggle("scrolled", window.scrollY > h.offsetTop + h.offsetHeight - 50); }
+function go(v) { if (!VIEWS[v]) v = "hoy"; if (v === current) { window.scrollTo({ top: 0, behavior: "smooth" }); return; } location.hash = v; }
 
 function buildChrome() {
   const si = v => `<button class="side-item" data-act="go" data-v="${v}"><span class="sq" style="background:${VIEWS[v].c}">${icon(VIEWS[v].i, 15, 2.3)}</span>${VIEWS[v].t}<span class="cnt" data-cnt="${v}"></span></button>`;
@@ -1139,7 +1138,7 @@ const actions = {
   },
   energy(el) { const k = el.dataset.k, e = +el.dataset.e, j = S.journal[k] || (S.journal[k] = {}); j.energy = j.energy === e ? 0 : e; j.u = now(); save(); rerender(); },
   jDay(el) { const d = addDays(parseYmd(viewState.jDay), +el.dataset.n); if (d > today()) return; viewState.jDay = ymd(d); rerender(); },
-  jSet(el) { viewState.jDay = el.dataset.k; if (current !== "diario") go("diario"); else { rerender(); $("#main").scrollTo({ top: 0, behavior: "smooth" }); } },
+  jSet(el) { viewState.jDay = el.dataset.k; if (current !== "diario") go("diario"); else { rerender(); window.scrollTo({ top: 0, behavior: "smooth" }); } },
   seg(el) {
     const n = el.dataset.s, i = +el.dataset.i;
     if (n === "theme") { S.settings.theme = ["auto", "light", "dark"][i]; touch(S.settings); save(); applyTheme(); }
@@ -1412,18 +1411,16 @@ function applyTheme() {
 mq.addEventListener?.("change", applyTheme);
 
 // ---------- arreglo iOS (app en pantalla de inicio) ----------
-// iOS a veces deja la pantalla "encogida" tras cerrar el teclado: recolocamos la vista
 const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 if (standalone) {
   document.documentElement.classList.add("standalone");
-  document.addEventListener("focusout", () => setTimeout(() => { window.scrollTo(0, 0); document.body.scrollTop = 0; }, 60));
 }
 
 // ---------- arranque ----------
 applyTheme(); buildChrome();
 current = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hoy";
 render(true);
-$("#main").addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("scroll", onScroll, { passive: true });
 addEventListener("hashchange", () => { const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : "hoy"; if (v !== current) { current = v; render(true); } });
 let wasMobile = innerWidth < 900;
 addEventListener("resize", () => { const m = innerWidth < 900; if (m !== wasMobile) { wasMobile = m; rerender(); } });
